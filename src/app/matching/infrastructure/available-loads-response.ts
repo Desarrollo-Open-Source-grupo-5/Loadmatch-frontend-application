@@ -18,9 +18,9 @@ export interface AvailableLoadResource extends BaseResource {
   destinationLng: number;
   distanceKm: number;
   weightKg: number;
-  dimLengthM: number;
-  dimWidthM: number;
-  dimHeightM: number;
+  dimLengthM: number | null;
+  dimWidthM: number | null;
+  dimHeightM: number | null;
   cargoType: string;
   rateAmount: number;
   rateCurrency: CurrencyCode;
@@ -28,6 +28,40 @@ export interface AvailableLoadResource extends BaseResource {
   pickupAt: string;
   publishedAt: string | null;
   urgent: boolean;
+}
+
+/** Fields shared by the platform's nearby search and load request endpoints. */
+interface PlatformLoadFields {
+  shipperId: string;
+  vehicleTypeId: string;
+  originAddress: string;
+  originDistrict: string;
+  originLatitude: number;
+  originLongitude: number;
+  destinationAddress: string;
+  destinationDistrict: string;
+  destinationLatitude: number;
+  destinationLongitude: number;
+  weightKg: number;
+  cargoType: string;
+  offeredRateAmount: number;
+  currency: CurrencyCode;
+  pickupAt: string;
+  urgent: boolean;
+}
+
+export interface NearbyLoadResource extends PlatformLoadFields {
+  loadRequestId: string;
+  routeDistanceKm: number;
+}
+
+export interface PlatformLoadRequestResource extends PlatformLoadFields {
+  id: string;
+  lengthM: number;
+  widthM: number;
+  heightM: number;
+  status: string;
+  publishedAt: string | null;
 }
 
 /**

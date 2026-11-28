@@ -399,6 +399,13 @@
     "min-rate-hint": "Déjala vacía para ver todas las tarifas.",
     "clear-filters": "Limpiar filtros"
   },
+  "matching": {
+    "carrier-not-enabled": "Completa la validación de tus documentos antes de aceptar este viaje.",
+    "go-to-documents": "Ir a Mis documentos",
+    "no-matching-vehicle": "Necesitas un vehículo activo que cumpla los requisitos del flete.",
+    "accept-failed": "No se pudo aceptar el viaje. Inténtalo de nuevo.",
+    "load-error": "No se pudo cargar la información del flete. Inténtalo de nuevo."
+  },
   "available-load-detail": {
     "back": "Volver a Buscar Fletes",
     "title": "{{origin}} → {{destination}}",

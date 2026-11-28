@@ -6,8 +6,8 @@ import {BaseResource, BaseResponse} from '../../shared/infrastructure/base-respo
 export interface ShipperReferenceResource extends BaseResource {
   id: string;
   businessName: string;
-  reputationAverage: number;
-  reputationTotalRatings: number;
+  reputationAverage?: number;
+  reputationTotalRatings?: number;
 }
 
 /**

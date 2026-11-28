@@ -31,11 +31,29 @@
           </div>
           <h1>{{ 'available-load-detail.title' | translate: {origin: load.originDistrict, destination: load.destinationDistrict} }}</h1>
         </div>
-        <button mat-flat-button type="button" disabled>
-          <mat-icon>check_circle</mat-icon>
-          {{ 'available-load-detail.accept' | translate: {rate: (load.offeredRate | money)} }}
-        </button>
+        <div class="available-load-detail__action">
+          <button mat-flat-button type="button" (click)="acceptLoad()"
+                  [disabled]="!canUsePlatformAcceptance() || !matchingVehicle() || accepting()">
+            <mat-icon>check_circle</mat-icon>
+            {{ 'available-load-detail.accept' | translate: {rate: (load.offeredRate | money)} }}
+          </button>
+          @if (canUsePlatformAcceptance() && !matchingVehicle()) {
+            <p>{{ 'matching.no-matching-vehicle' | translate }}</p>
+          }
+        </div>
       </header>
+
+      @if (unvalidatedCarrierError()) {
+        <div class="available-load-detail__validation-notice" role="alert">
+          <mat-icon aria-hidden="true">warning</mat-icon>
+          <div>
+            <p>{{ 'matching.carrier-not-enabled' | translate }}</p>
+            <a mat-stroked-button routerLink="/carrier/documents">{{ 'matching.go-to-documents' | translate }}</a>
+          </div>
+        </div>
+      } @else if (acceptError(); as message) {
+        <p class="available-load-detail__error" role="alert">{{ message | translate }}</p>
+      }
 
       <div class="available-load-detail__layout">
         <section class="available-load-detail__card" aria-labelledby="available-load-detail-trip">
@@ -79,16 +97,18 @@
               <dt>{{ 'available-load-detail.weight' | translate }}</dt>
               <dd>{{ load.weightKg | localizedNumber: '1.0-0' }} {{ 'common.kg' | translate }}</dd>
             </div>
-            <div>
-              <dt>{{ 'available-load-detail.dimensions' | translate }}</dt>
-              <dd>
-                {{ 'available-load-detail.dimensions-value' | translate: {
-                  length: (load.dimensions.lengthM | localizedNumber: '1.0-2'),
-                  width: (load.dimensions.widthM | localizedNumber: '1.0-2'),
-                  height: (load.dimensions.heightM | localizedNumber: '1.0-2')
-                } }}
-              </dd>
-            </div>
+            @if (load.dimensions; as dimensions) {
+              <div>
+                <dt>{{ 'available-load-detail.dimensions' | translate }}</dt>
+                <dd>
+                  {{ 'available-load-detail.dimensions-value' | translate: {
+                    length: (dimensions.lengthM | localizedNumber: '1.0-2'),
+                    width: (dimensions.widthM | localizedNumber: '1.0-2'),
+                    height: (dimensions.heightM | localizedNumber: '1.0-2')
+                  } }}
+                </dd>
+              </div>
+            }
             <div>
               <dt>{{ 'available-load-detail.vehicle-type' | translate }}</dt>
               <dd>{{ load.vehicleTypeName }}</dd>
@@ -131,7 +151,7 @@
     } @else if (store.error()) {
       <p class="available-load-detail__error" role="alert">
         <mat-icon aria-hidden="true">cloud_off</mat-icon>
-        {{ 'common.api-error' | translate }}
+        {{ 'matching.load-error' | translate }}
       </p>
     }
   </section>

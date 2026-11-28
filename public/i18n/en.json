@@ -399,6 +399,13 @@
     "min-rate-hint": "Leave it empty to see every rate.",
     "clear-filters": "Clear filters"
   },
+  "matching": {
+    "carrier-not-enabled": "Complete your document validation before accepting this trip.",
+    "go-to-documents": "Go to My Documents",
+    "no-matching-vehicle": "You need an active vehicle that meets the load requirements.",
+    "accept-failed": "The trip could not be accepted. Try again.",
+    "load-error": "The load information could not be loaded. Try again."
+  },
   "available-load-detail": {
     "back": "Back to Find Loads",
     "title": "{{origin}} → {{destination}}",
