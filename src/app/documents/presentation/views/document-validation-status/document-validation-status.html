@@ -25,7 +25,16 @@
     @if (store.error()) {
       <p class="document-validation__banner document-validation__banner--error" role="alert">
         <mat-icon aria-hidden="true">cloud_off</mat-icon>
-        {{ 'common.api-error' | translate }}
+        {{ 'document-validation.load-error' | translate }}
+      </p>
+    }
+
+    @if (uploadMessage(); as message) {
+      <p role="status">{{ message | translate }}</p>
+    }
+    @if (downloadFailed()) {
+      <p class="document-validation__banner document-validation__banner--error" role="alert">
+        {{ 'document-validation.download-failed' | translate }}
       </p>
     }
 
@@ -44,6 +53,10 @@
                   <mat-icon aria-hidden="true">description</mat-icon>
                   {{ document.fileName }}
                 </p>
+                <button mat-button type="button" (click)="downloadDocument(document)" [disabled]="!!downloadingId()">
+                  <mat-icon>download</mat-icon>
+                  {{ 'document-validation.download' | translate }}
+                </button>
                 <dl class="document-validation__facts">
                   @if (item.documentType.requiresExpiration) {
                     <div>
@@ -80,10 +93,67 @@
                   {{ 'document-validation.next-step.' + item.displayStatus(today) | translate }}
                 </p>
               }
-              @if (item.requiresNewFile(today)) {
-                <button mat-stroked-button type="button" disabled>
+              @if (uploadType()?.id === item.documentType.id) {
+                <form class="document-validation__upload" [formGroup]="uploadForm" (ngSubmit)="submitUpload()">
+                  <fieldset [disabled]="uploading()">
+                    <label>
+                      {{ 'document-validation.upload.document-number' | translate }}
+                      <input formControlName="documentNumber" maxlength="100" required>
+                    </label>
+                    @if (uploadForm.controls.documentNumber.touched && uploadForm.controls.documentNumber.invalid) {
+                      <p role="alert">{{ 'document-validation.upload.number-required' | translate }}</p>
+                    }
+
+                    @if (item.documentType.requiresExpiration) {
+                      <label>
+                        {{ 'document-validation.expiration-date' | translate }}
+                        <input type="date" formControlName="expirationDate" required>
+                      </label>
+                      @if (uploadForm.controls.expirationDate.touched && uploadForm.controls.expirationDate.invalid) {
+                        <p role="alert">{{ 'document-validation.upload.date-required' | translate }}</p>
+                      }
+                    }
+
+                    @if (requiresPlate()) {
+                      <label>
+                        {{ 'document-validation.upload.plate' | translate }}
+                        <input formControlName="licensePlate" placeholder="ABC-123" maxlength="7" required>
+                      </label>
+                      @if (uploadForm.controls.licensePlate.touched && uploadForm.controls.licensePlate.invalid) {
+                        <p role="alert">{{ 'document-validation.upload.plate-invalid' | translate }}</p>
+                      }
+                    }
+
+                    <label>
+                      {{ 'document-validation.upload.file' | translate }}
+                      <input type="file" [accept]="acceptsFiles" (change)="selectFile($event)"
+                             [attr.aria-invalid]="!!fileError()" aria-describedby="document-file-help">
+                    </label>
+                    <p id="document-file-help">{{ 'document-validation.upload.file-help' | translate }}</p>
+                    @if (fileError(); as message) {
+                      <p role="alert">{{ message | translate }}</p>
+                    }
+
+                    <div class="document-validation__upload-actions">
+                      <button mat-flat-button type="submit">
+                        {{ 'document-validation.upload.submit' | translate }}
+                      </button>
+                      <button mat-button type="button" (click)="closeUpload()">
+                        {{ 'document-validation.upload.cancel' | translate }}
+                      </button>
+                    </div>
+                  </fieldset>
+                  @if (uploading()) {
+                    <p role="status">{{ 'document-validation.upload.uploading' | translate }}</p>
+                  }
+                  @if (uploadError(); as message) {
+                    <p role="alert">{{ message | translate }}</p>
+                  }
+                </form>
+              } @else if (item.requiresNewFile(today)) {
+                <button mat-stroked-button type="button" (click)="openUpload(item.documentType)" [disabled]="uploading()">
                   <mat-icon>upload_file</mat-icon>
-                  {{ 'document-validation.upload' | translate }}
+                  {{ 'document-validation.upload.open' | translate }}
                 </button>
               }
             </mat-card-content>

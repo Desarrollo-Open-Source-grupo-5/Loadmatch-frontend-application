@@ -36,7 +36,7 @@
 
 .document-validation__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 16px;
   margin: 16px 0 0;
   padding: 0;
@@ -134,7 +134,42 @@
   font-size: 13px;
 }
 
-.document-validation__disabled-action {
-  display: inline-block;
-  border-radius: 20px;
+.document-validation__upload fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.document-validation__upload label {
+  display: grid;
+  gap: 4px;
+  color: var(--lm-color-slate-700);
+}
+
+.document-validation__upload input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--lm-color-slate-600);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.document-validation__upload p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.document-validation__upload [role='alert'] {
+  color: var(--lm-status-cancelled-text);
+}
+
+.document-validation__upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }

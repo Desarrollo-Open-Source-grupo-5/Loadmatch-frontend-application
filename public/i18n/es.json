@@ -156,7 +156,28 @@
       "REJECTED": "Qué hacer: sube un nuevo archivo.",
       "EXPIRED": "Qué hacer: sube el documento renovado."
     },
-    "upload": "Subir archivo"
+    "download": "Descargar",
+    "download-failed": "No se pudo descargar el documento.",
+    "load-error": "No se pudieron cargar los documentos. Inténtalo de nuevo.",
+    "upload": {
+      "open": "Subir archivo",
+      "submit": "Subir documento",
+      "cancel": "Cancelar",
+      "document-number": "Número de documento",
+      "number-required": "Ingresa un número de documento.",
+      "date-required": "Ingresa la fecha de vencimiento.",
+      "plate": "Placa del vehículo",
+      "plate-invalid": "Ingresa una placa con el formato ABC-123.",
+      "file": "Archivo",
+      "file-help": "PDF, JPG o PNG, hasta 5 MB.",
+      "invalid-type": "Selecciona un archivo PDF, JPG o PNG.",
+      "file-too-large": "Selecciona un archivo de 5 MB como máximo.",
+      "empty-file": "Selecciona un archivo que tenga contenido.",
+      "file-required": "Selecciona un archivo.",
+      "uploading": "Subiendo documento…",
+      "saved": "Documento cargado. Consulta su estado de validación abajo.",
+      "failed": "No se pudo subir el documento. Revisa el archivo e inténtalo de nuevo."
+    }
   },
   "home": {
     "title": "Bienvenido a LoadMatch",

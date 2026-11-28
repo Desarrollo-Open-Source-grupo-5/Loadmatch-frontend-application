@@ -15,7 +15,7 @@ export class DocumentTypesApiEndpoint extends BaseApiEndpoint<DocumentType, Docu
    * @param http - The HttpClient to be used for making API requests
    */
   constructor(http: HttpClient) {
-    super(http, `${environment.platformProviderApiBaseUrl}${environment.platformProviderDocumentTypesEndpointPath}`,
+    super(http, `${environment.platformApiBaseUrl}${environment.platformProviderDocumentTypesEndpointPath}`,
       new DocumentTypeAssembler());
   }
 }
