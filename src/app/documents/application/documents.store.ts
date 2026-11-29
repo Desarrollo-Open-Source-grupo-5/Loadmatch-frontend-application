@@ -1,9 +1,10 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
-import {forkJoin} from 'rxjs';
+import {forkJoin, Observable, Subscription, tap} from 'rxjs';
 import {Document} from '../domain/model/document.entity';
 import {DocumentType} from '../domain/model/document-type.entity';
 import {RequiredDocument} from '../domain/model/required-document';
 import {DocumentsApi} from '../infrastructure/documents-api';
+import {UploadDocumentPayload} from '../infrastructure/documents-response';
 
 /**
  * Holds Document Validation state: the document type catalog and the active carrier's documents, arranged as the
@@ -52,6 +53,7 @@ export class DocumentsStore {
    * Carrier whose documents were last requested, used to ignore late responses.
    */
   private carrierId: string | null = null;
+  private loadRequest?: Subscription;
 
   /**
    * Loads the document type catalog and the documents of a carrier together, so the checklist is complete when it
@@ -63,9 +65,10 @@ export class DocumentsStore {
       this.documentsSignal.set([]);
     }
     this.carrierId = carrierId;
+    this.loadRequest?.unsubscribe();
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
-    forkJoin({
+    this.loadRequest = forkJoin({
       documentTypes: this.documentsApi.getDocumentTypes(),
       documents: this.documentsApi.getCarrierDocuments(carrierId)
     }).subscribe({
@@ -85,6 +88,30 @@ export class DocumentsStore {
       }
     });
   };
+
+  clear(): void {
+    this.loadRequest?.unsubscribe();
+    this.carrierId = null;
+    this.documentsSignal.set([]);
+    this.documentTypesSignal.set([]);
+    this.errorSignal.set(null);
+    this.loadingSignal.set(false);
+  }
+
+  uploadDocument(payload: UploadDocumentPayload): Observable<Document> {
+    return this.documentsApi.uploadDocument(payload).pipe(
+      tap(document => {
+        if (this.carrierId === payload.carrierId) {
+          this.documentsSignal.update(previous => [document, ...previous.filter(item => item.id !== document.id)]);
+          this.loadCarrierDocuments(payload.carrierId);
+        }
+      })
+    );
+  }
+
+  downloadDocument(documentId: string): Observable<Blob> {
+    return this.documentsApi.downloadDocument(documentId);
+  }
 
   /**
    * Normalizes unknown errors into a display-friendly message.

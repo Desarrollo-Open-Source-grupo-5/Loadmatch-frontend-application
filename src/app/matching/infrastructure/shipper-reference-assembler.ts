@@ -16,8 +16,8 @@ export class ShipperReferenceAssembler implements BaseAssembler<ShipperReference
     new ShipperReference({
       id: resource.id,
       businessName: resource.businessName,
-      reputationAverage: resource.reputationAverage,
-      reputationTotalRatings: resource.reputationTotalRatings
+      reputationAverage: resource.reputationAverage ?? 0,
+      reputationTotalRatings: resource.reputationTotalRatings ?? 0
     });
 
   /**

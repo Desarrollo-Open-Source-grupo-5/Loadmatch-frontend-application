@@ -19,7 +19,7 @@ export class AvailableLoad implements BaseEntity {
   readonly #destinationCoordinates: Coordinates;
   readonly #distanceKm: number;
   readonly #weightKg: number;
-  readonly #dimensions: Dimensions;
+  readonly #dimensions: Dimensions | null;
   readonly #cargoType: string;
   readonly #vehicleTypeId: string;
   readonly #offeredRate: Money;
@@ -44,7 +44,7 @@ export class AvailableLoad implements BaseEntity {
     destinationCoordinates: Coordinates;
     distanceKm: number;
     weightKg: number;
-    dimensions: Dimensions;
+    dimensions: Dimensions | null;
     cargoType: string;
     vehicleTypeId: string;
     offeredRate: Money;
@@ -159,9 +159,9 @@ export class AvailableLoad implements BaseEntity {
   }
 
   /**
-   * Cargo dimensions.
+   * Cargo dimensions, available after fetching the load request detail.
    */
-  get dimensions(): Dimensions {
+  get dimensions(): Dimensions | null {
     return this.#dimensions;
   }
 

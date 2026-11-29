@@ -1,6 +1,8 @@
+import {HttpErrorResponse} from '@angular/common/http';
 import {computed, effect, inject, Injectable, signal, untracked} from '@angular/core';
-import {of, switchMap} from 'rxjs';
+import {Observable, of, Subscription, switchMap} from 'rxjs';
 import {ActiveProfileStore} from '../../shared/application/active-profile.store';
+import {isPlatformId} from '../../trip-execution/domain/model/platform-id';
 import {DEFAULT_LOCATION_CODE, findLocationByCode, PERU_LOCATIONS} from '../../shared/domain/model/peru-locations';
 import {AvailableLoad} from '../domain/model/available-load';
 import {CarrierVehicle} from '../domain/model/carrier-vehicle';
@@ -21,6 +23,16 @@ export class MatchingStore {
   private readonly matchingApi = inject(MatchingApi);
   private readonly activeProfileStore = inject(ActiveProfileStore);
   private readonly matchingService = new MatchingService();
+  private loadsRequest?: Subscription;
+
+  readonly isPlatformCarrier = computed(() => {
+    const carrierId = this.activeProfileStore.carrierId();
+    return carrierId !== null && isPlatformId(carrierId);
+  });
+
+  readonly searchSort = computed(() =>
+    this.isPlatformCarrier() && this.criteria().sortBy === 'MOST_RECENT' ? 'SHORTEST_DISTANCE' : this.criteria().sortBy
+  );
 
   private readonly availableLoadsSignal = signal<AvailableLoad[]>([]);
 
@@ -67,7 +79,8 @@ export class MatchingStore {
    * Computed signal with the loads that match the criteria, ordered.
    */
   readonly results = computed(() =>
-    this.matchingService.findNearbyLoads(this.availableLoads(), this.criteria(), this.activeVehicle())
+    this.matchingService.findNearbyLoads(this.availableLoads(), this.criteria().with({sortBy: this.searchSort()}),
+      this.activeVehicle())
   );
 
   /**
@@ -120,14 +133,14 @@ export class MatchingStore {
    * time the active carrier changes.
    */
   constructor() {
-    this.loadVehicleTypes();
     effect(() => {
       const carrierId = this.activeProfileStore.carrierId();
       untracked(() => {
+        this.carrierVehiclesSignal.set([]);
+        this.vehicleTypesSignal.set([]);
+        this.loadVehicleTypes(carrierId);
         if (carrierId) {
           this.loadCarrierVehicles(carrierId);
-        } else {
-          this.carrierVehiclesSignal.set([]);
         }
       });
     });
@@ -139,7 +152,9 @@ export class MatchingStore {
   refreshAvailableLoads = (): void => {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
-    this.matchingApi.getAvailableLoads().subscribe({
+    this.loadsRequest?.unsubscribe();
+    const {origin, radiusKm} = this.criteria();
+    this.loadsRequest = this.matchingApi.getAvailableLoads(origin, radiusKm, this.activeProfileStore.carrierId()).subscribe({
       next: availableLoads => {
         this.availableLoadsSignal.set(availableLoads);
         this.loadingSignal.set(false);
@@ -157,6 +172,9 @@ export class MatchingStore {
    */
   updateCriteria = (changes: SearchCriteriaChanges): void => {
     this.criteriaSignal.update(criteria => criteria.with(changes));
+    if (this.isPlatformCarrier() && (changes.originLocation !== undefined || changes.radiusKm !== undefined)) {
+      this.refreshAvailableLoads();
+    }
   };
 
   /**
@@ -164,6 +182,9 @@ export class MatchingStore {
    */
   clearFilters = (): void => {
     this.criteriaSignal.update(criteria => criteria.clearFilters());
+    if (this.isPlatformCarrier()) {
+      this.refreshAvailableLoads();
+    }
   };
 
   /**
@@ -197,7 +218,7 @@ export class MatchingStore {
           return;
         }
         const message = this.formatError(err, 'Failed to load the load detail');
-        if (message.endsWith('Not found')) {
+        if ((err instanceof HttpErrorResponse && err.status === 404) || message.endsWith('Not found')) {
           this.markDetailUnavailable(id);
         } else {
           this.errorSignal.set(message);
@@ -206,6 +227,10 @@ export class MatchingStore {
       }
     });
   };
+
+  acceptLoad(loadRequestId: string, carrierId: string, vehicleId: string): Observable<unknown> {
+    return this.matchingApi.acceptLoad(loadRequestId, carrierId, vehicleId);
+  }
 
   /**
    * Finds the name of a vehicle type.
@@ -243,9 +268,13 @@ export class MatchingStore {
   /**
    * Loads the vehicle type catalog from the API.
    */
-  private loadVehicleTypes = (): void => {
-    this.matchingApi.getVehicleTypes().subscribe({
-      next: vehicleTypes => this.vehicleTypesSignal.set(vehicleTypes),
+  private loadVehicleTypes = (carrierId: string | null): void => {
+    this.matchingApi.getVehicleTypes(carrierId).subscribe({
+      next: vehicleTypes => {
+        if (this.activeProfileStore.carrierId() === carrierId) {
+          this.vehicleTypesSignal.set(vehicleTypes);
+        }
+      },
       error: err => this.errorSignal.set(this.formatError(err, 'Failed to load vehicle types'))
     });
   };

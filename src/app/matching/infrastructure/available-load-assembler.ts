@@ -3,7 +3,7 @@ import {Coordinates} from '../../shared/domain/model/coordinates';
 import {Dimensions} from '../../shared/domain/model/dimensions';
 import {Money} from '../../shared/domain/model/money';
 import {AvailableLoad} from '../domain/model/available-load';
-import {AvailableLoadResource, AvailableLoadsResponse} from './available-loads-response';
+import {AvailableLoadResource, AvailableLoadsResponse, NearbyLoadResource, PlatformLoadRequestResource} from './available-loads-response';
 
 /**
  * Maps load request resources to {@link AvailableLoad} read models.
@@ -28,7 +28,8 @@ export class AvailableLoadAssembler implements BaseAssembler<AvailableLoad, Avai
       destinationCoordinates: new Coordinates({latitude: resource.destinationLat, longitude: resource.destinationLng}),
       distanceKm: resource.distanceKm,
       weightKg: resource.weightKg,
-      dimensions: new Dimensions({lengthM: resource.dimLengthM, widthM: resource.dimWidthM, heightM: resource.dimHeightM}),
+      dimensions: resource.dimLengthM === null || resource.dimWidthM === null || resource.dimHeightM === null
+        ? null : new Dimensions({lengthM: resource.dimLengthM, widthM: resource.dimWidthM, heightM: resource.dimHeightM}),
       cargoType: resource.cargoType,
       vehicleTypeId: resource.vehicleTypeId,
       offeredRate: new Money({amount: resource.rateAmount, currency: resource.rateCurrency}),
@@ -36,6 +37,37 @@ export class AvailableLoadAssembler implements BaseAssembler<AvailableLoad, Avai
       publishedAt: resource.publishedAt ? new Date(resource.publishedAt) : null,
       urgent: resource.urgent
     });
+
+  fromPlatform = (resource: NearbyLoadResource | PlatformLoadRequestResource): AvailableLoad => {
+    const isNearbyResult = 'loadRequestId' in resource;
+    const origin = new Coordinates({latitude: resource.originLatitude, longitude: resource.originLongitude});
+    const destination = new Coordinates({latitude: resource.destinationLatitude, longitude: resource.destinationLongitude});
+    return this.toEntityFromResource({
+      id: isNearbyResult ? resource.loadRequestId : resource.id,
+      shipperId: resource.shipperId,
+      vehicleTypeId: resource.vehicleTypeId,
+      originAddress: resource.originAddress,
+      originDistrict: resource.originDistrict,
+      originLat: origin.latitude,
+      originLng: origin.longitude,
+      destinationAddress: resource.destinationAddress,
+      destinationDistrict: resource.destinationDistrict,
+      destinationLat: destination.latitude,
+      destinationLng: destination.longitude,
+      distanceKm: isNearbyResult ? resource.routeDistanceKm : origin.distanceTo(destination),
+      weightKg: resource.weightKg,
+      dimLengthM: isNearbyResult ? null : resource.lengthM,
+      dimWidthM: isNearbyResult ? null : resource.widthM,
+      dimHeightM: isNearbyResult ? null : resource.heightM,
+      cargoType: resource.cargoType,
+      rateAmount: resource.offeredRateAmount,
+      rateCurrency: resource.currency,
+      status: isNearbyResult ? 'PUBLISHED' : resource.status,
+      pickupAt: resource.pickupAt,
+      publishedAt: isNearbyResult ? null : resource.publishedAt,
+      urgent: resource.urgent
+    });
+  };
 
   /**
    * Converts an AvailableLoad read model back to its resource subset.
@@ -57,9 +89,9 @@ export class AvailableLoadAssembler implements BaseAssembler<AvailableLoad, Avai
       destinationLng: entity.destinationCoordinates.longitude,
       distanceKm: entity.distanceKm,
       weightKg: entity.weightKg,
-      dimLengthM: entity.dimensions.lengthM,
-      dimWidthM: entity.dimensions.widthM,
-      dimHeightM: entity.dimensions.heightM,
+      dimLengthM: entity.dimensions?.lengthM ?? null,
+      dimWidthM: entity.dimensions?.widthM ?? null,
+      dimHeightM: entity.dimensions?.heightM ?? null,
       cargoType: entity.cargoType,
       rateAmount: entity.offeredRate.amount,
       rateCurrency: entity.offeredRate.currency,

@@ -79,7 +79,10 @@ export class AvailableLoadSearch {
   /**
    * Radius options for the select (0 means any distance).
    */
-  protected readonly radiusOptions = SEARCH_RADIUS_OPTIONS_KM.map(radius => radius ?? AvailableLoadSearch.ANY);
+  protected readonly radiusOptions = computed(() =>
+    SEARCH_RADIUS_OPTIONS_KM.map(radius => radius ?? AvailableLoadSearch.ANY)
+      .filter(radius => radius !== AvailableLoadSearch.ANY || !this.store.isPlatformCarrier())
+  );
 
   /**
    * Maximum trip distance options for the select (0 means any distance).
@@ -94,7 +97,9 @@ export class AvailableLoadSearch {
   /**
    * Ordering options.
    */
-  protected readonly sortOptions = SORT_CRITERIA;
+  protected readonly sortOptions = computed(() =>
+    SORT_CRITERIA.filter(option => option !== 'MOST_RECENT' || !this.store.isPlatformCarrier())
+  );
 
   /**
    * Value of the "any" options, exposed to the template.

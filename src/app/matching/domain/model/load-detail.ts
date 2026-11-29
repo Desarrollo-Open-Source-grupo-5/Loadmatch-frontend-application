@@ -19,7 +19,8 @@ export class LoadDetail {
   readonly #pickupAt: Date;
   readonly #cargoType: string;
   readonly #weightKg: number;
-  readonly #dimensions: Dimensions;
+  readonly #dimensions: Dimensions | null;
+  readonly #vehicleTypeId: string;
   readonly #vehicleTypeName: string;
   readonly #offeredRate: Money;
   readonly #distanceKm: number;
@@ -45,7 +46,8 @@ export class LoadDetail {
     pickupAt: Date;
     cargoType: string;
     weightKg: number;
-    dimensions: Dimensions;
+    dimensions: Dimensions | null;
+    vehicleTypeId: string;
     vehicleTypeName: string;
     offeredRate: Money;
     distanceKm: number;
@@ -67,6 +69,7 @@ export class LoadDetail {
     this.#cargoType = detail.cargoType;
     this.#weightKg = detail.weightKg;
     this.#dimensions = detail.dimensions;
+    this.#vehicleTypeId = detail.vehicleTypeId;
     this.#vehicleTypeName = detail.vehicleTypeName;
     this.#offeredRate = detail.offeredRate;
     this.#distanceKm = detail.distanceKm;
@@ -100,6 +103,7 @@ export class LoadDetail {
       cargoType: load.cargoType,
       weightKg: load.weightKg,
       dimensions: load.dimensions,
+      vehicleTypeId: load.vehicleTypeId,
       vehicleTypeName,
       offeredRate: load.offeredRate,
       distanceKm: load.distanceKm,
@@ -116,6 +120,10 @@ export class LoadDetail {
    */
   get loadRequestId(): string {
     return this.#loadRequestId;
+  }
+
+  get vehicleTypeId(): string {
+    return this.#vehicleTypeId;
   }
 
   /**
@@ -198,7 +206,7 @@ export class LoadDetail {
   /**
    * Cargo dimensions.
    */
-  get dimensions(): Dimensions {
+  get dimensions(): Dimensions | null {
     return this.#dimensions;
   }
 

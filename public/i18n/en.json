@@ -156,7 +156,28 @@
       "REJECTED": "What to do: upload a new file.",
       "EXPIRED": "What to do: upload the renewed document."
     },
-    "upload": "Upload file"
+    "download": "Download",
+    "download-failed": "The document could not be downloaded.",
+    "load-error": "The documents could not be loaded. Try again.",
+    "upload": {
+      "open": "Upload file",
+      "submit": "Upload document",
+      "cancel": "Cancel",
+      "document-number": "Document number",
+      "number-required": "Enter a document number.",
+      "date-required": "Enter the expiration date.",
+      "plate": "Vehicle plate",
+      "plate-invalid": "Enter a vehicle plate in ABC-123 format.",
+      "file": "File",
+      "file-help": "PDF, JPG or PNG, up to 5 MB.",
+      "invalid-type": "Select a PDF, JPG or PNG file.",
+      "file-too-large": "Select a file of 5 MB or less.",
+      "empty-file": "Select a file that is not empty.",
+      "file-required": "Select a file.",
+      "uploading": "Uploading document…",
+      "saved": "Document uploaded. Check its validation status below.",
+      "failed": "The document could not be uploaded. Verify the file and try again."
+    }
   },
   "home": {
     "title": "Welcome to LoadMatch",
@@ -377,6 +398,13 @@
     "min-rate": "Minimum rate",
     "min-rate-hint": "Leave it empty to see every rate.",
     "clear-filters": "Clear filters"
+  },
+  "matching": {
+    "carrier-not-enabled": "Complete your document validation before accepting this trip.",
+    "go-to-documents": "Go to My Documents",
+    "no-matching-vehicle": "You need an active vehicle that meets the load requirements.",
+    "accept-failed": "The trip could not be accepted. Try again.",
+    "load-error": "The load information could not be loaded. Try again."
   },
   "available-load-detail": {
     "back": "Back to Find Loads",

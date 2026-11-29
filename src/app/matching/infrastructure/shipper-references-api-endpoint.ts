@@ -14,8 +14,8 @@ export class ShipperReferencesApiEndpoint extends BaseApiEndpoint<ShipperReferen
    * Creates an instance of ShipperReferencesApiEndpoint
    * @param http - The HttpClient to be used for making API requests
    */
-  constructor(http: HttpClient) {
-    super(http, `${environment.platformProviderApiBaseUrl}${environment.platformProviderShippersEndpointPath}`,
+  constructor(http: HttpClient, baseUrl = environment.platformProviderApiBaseUrl) {
+    super(http, `${baseUrl}${environment.platformProviderShippersEndpointPath}`,
       new ShipperReferenceAssembler());
   }
 }

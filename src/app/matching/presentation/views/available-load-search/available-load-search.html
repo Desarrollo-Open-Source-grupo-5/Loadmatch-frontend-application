@@ -35,8 +35,8 @@
 
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>{{ 'available-loads.radius' | translate }}</mat-label>
-        <mat-select [value]="store.criteria().radiusKm ?? anyOption" (selectionChange)="onRadiusChange($event.value)">
-          @for (radius of radiusOptions; track radius) {
+        <mat-select [value]="store.criteria().radiusKm ?? (store.isPlatformCarrier() ? 500 : anyOption)" (selectionChange)="onRadiusChange($event.value)">
+          @for (radius of radiusOptions(); track radius) {
             <mat-option [value]="radius">
               @if (radius === anyOption) {
                 {{ 'available-loads.radius-any' | translate }}
@@ -50,8 +50,8 @@
 
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>{{ 'available-loads.sort-by' | translate }}</mat-label>
-        <mat-select [value]="store.criteria().sortBy" (selectionChange)="onSortChange($event.value)">
-          @for (sortBy of sortOptions; track sortBy) {
+        <mat-select [value]="store.searchSort()" (selectionChange)="onSortChange($event.value)">
+          @for (sortBy of sortOptions(); track sortBy) {
             <mat-option [value]="sortBy">{{ 'available-loads.sort.' + sortBy | translate }}</mat-option>
           }
         </mat-select>
@@ -151,7 +151,7 @@
     @if (store.error()) {
       <p class="available-load-search__error" role="alert">
         <mat-icon aria-hidden="true">cloud_off</mat-icon>
-        {{ 'common.api-error' | translate }}
+        {{ 'matching.load-error' | translate }}
       </p>
     }
 
