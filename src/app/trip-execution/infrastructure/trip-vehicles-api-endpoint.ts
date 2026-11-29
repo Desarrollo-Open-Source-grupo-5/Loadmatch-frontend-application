@@ -14,7 +14,7 @@ export class TripVehiclesApiEndpoint extends BaseApiEndpoint<TripVehicle, TripVe
    * Creates an instance of TripVehiclesApiEndpoint
    * @param http - The HttpClient to be used for making API requests
    */
-  constructor(http: HttpClient, baseUrl = environment.platformProviderApiBaseUrl) {
+  constructor(http: HttpClient, baseUrl = environment.platformApiBaseUrl) {
     super(http, `${baseUrl}${environment.platformProviderVehiclesEndpointPath}`,
       new TripVehicleAssembler());
   }
