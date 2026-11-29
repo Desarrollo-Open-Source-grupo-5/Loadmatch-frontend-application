@@ -191,6 +191,9 @@
     "show-password": "Show password",
     "hide-password": "Hide password",
     "submit": "Sign in",
+    "register-prompt": "Don't have an account yet?",
+    "register-shipper": "Register as Shipper",
+    "register-carrier": "Register as Carrier",
     "error": {
       "required": "This field is required",
       "email": "Enter a valid email address",
