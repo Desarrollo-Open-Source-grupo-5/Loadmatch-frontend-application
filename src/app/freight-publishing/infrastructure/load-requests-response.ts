@@ -11,26 +11,35 @@ export interface LoadRequestResource extends BaseResource {
   vehicleTypeId: string;
   originAddress: string;
   originDistrict: string;
-  originLat: number;
-  originLng: number;
+  originLatitude?: number;
+  originLongitude?: number;
+  originLat?: number;
+  originLng?: number;
   destinationAddress: string;
   destinationDistrict: string;
-  destinationLat: number;
-  destinationLng: number;
-  distanceKm: number;
+  destinationLatitude?: number;
+  destinationLongitude?: number;
+  destinationLat?: number;
+  destinationLng?: number;
+  distanceKm?: number;
   weightKg: number;
-  dimLengthM: number;
-  dimWidthM: number;
-  dimHeightM: number;
+  lengthM?: number;
+  widthM?: number;
+  heightM?: number;
+  dimLengthM?: number;
+  dimWidthM?: number;
+  dimHeightM?: number;
   cargoType: string;
-  rateAmount: number;
-  rateCurrency: CurrencyCode;
+  offeredRateAmount?: number;
+  currency?: CurrencyCode;
+  rateAmount?: number;
+  rateCurrency?: CurrencyCode;
   status: LoadRequestStatus;
   pickupAt: string;
-  createdAt: string | null;
+  createdAt?: string | null;
   publishedAt: string | null;
   urgent: boolean;
-  cancellationReason: string | null;
+  cancellationReason?: string | null;
 }
 
 /**
