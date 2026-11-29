@@ -1,6 +1,6 @@
 import {Component, inject, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {MatError, MatFormField, MatLabel, MatSuffix} from '@angular/material/form-field';
 import {MatIcon} from '@angular/material/icon';
@@ -29,6 +29,7 @@ import {SignInCredentials} from '../../../domain/model/sign-in-credentials';
     MatIcon,
     MatInput,
     MatProgressBar,
+    RouterLink,
     TranslatePipe
   ],
   selector: 'app-sign-in',
