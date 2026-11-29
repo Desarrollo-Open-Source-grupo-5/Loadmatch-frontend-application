@@ -191,6 +191,9 @@
     "show-password": "Mostrar contraseña",
     "hide-password": "Ocultar contraseña",
     "submit": "Iniciar sesión",
+    "register-prompt": "¿Aún no tienes una cuenta?",
+    "register-shipper": "Registrar Empresa",
+    "register-carrier": "Registrar Transportista",
     "error": {
       "required": "Este campo es obligatorio",
       "email": "Ingresa un correo electrónico válido",
