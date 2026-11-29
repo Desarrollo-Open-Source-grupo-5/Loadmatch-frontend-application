@@ -17,8 +17,16 @@ export class LoadRequestAssembler implements BaseAssembler<LoadRequest, LoadRequ
    * @param resource - The resource to convert.
    * @returns The converted LoadRequest entity.
    */
-  toEntityFromResource = (resource: LoadRequestResource): LoadRequest =>
-    new LoadRequest({
+  toEntityFromResource = (resource: LoadRequestResource): LoadRequest => {
+    const originCoords = new Coordinates({
+      latitude: resource.originLatitude ?? resource.originLat ?? 0,
+      longitude: resource.originLongitude ?? resource.originLng ?? 0
+    });
+    const destCoords = new Coordinates({
+      latitude: resource.destinationLatitude ?? resource.destinationLat ?? 0,
+      longitude: resource.destinationLongitude ?? resource.destinationLng ?? 0
+    });
+    return new LoadRequest({
       id: resource.id,
       shipperId: resource.shipperId,
       vehicleTypeId: resource.vehicleTypeId,
@@ -26,30 +34,34 @@ export class LoadRequestAssembler implements BaseAssembler<LoadRequest, LoadRequ
         origin: new Location({
           address: resource.originAddress,
           district: resource.originDistrict,
-          coordinates: new Coordinates({latitude: resource.originLat, longitude: resource.originLng})
+          coordinates: originCoords
         }),
         destination: new Location({
           address: resource.destinationAddress,
           district: resource.destinationDistrict,
-          coordinates: new Coordinates({latitude: resource.destinationLat, longitude: resource.destinationLng})
+          coordinates: destCoords
         }),
-        distanceKm: resource.distanceKm
+        distanceKm: resource.distanceKm ?? originCoords.distanceTo(destCoords)
       }),
       weightKg: resource.weightKg,
       dimensions: new Dimensions({
-        lengthM: resource.dimLengthM,
-        widthM: resource.dimWidthM,
-        heightM: resource.dimHeightM
+        lengthM: resource.lengthM ?? resource.dimLengthM ?? 0,
+        widthM: resource.widthM ?? resource.dimWidthM ?? 0,
+        heightM: resource.heightM ?? resource.dimHeightM ?? 0
       }),
       cargoType: resource.cargoType,
-      offeredRate: new Money({amount: resource.rateAmount, currency: resource.rateCurrency}),
+      offeredRate: new Money({
+        amount: resource.offeredRateAmount ?? resource.rateAmount ?? 0,
+        currency: resource.currency ?? resource.rateCurrency ?? 'PEN'
+      }),
       status: resource.status,
       pickupAt: new Date(resource.pickupAt),
       createdAt: resource.createdAt ? new Date(resource.createdAt) : null,
       publishedAt: resource.publishedAt ? new Date(resource.publishedAt) : null,
       urgent: resource.urgent,
-      cancellationReason: resource.cancellationReason
+      cancellationReason: resource.cancellationReason ?? null
     });
+  };
 
   /**
    * Converts a LoadRequest entity to a LoadRequestResource.
@@ -63,26 +75,22 @@ export class LoadRequestAssembler implements BaseAssembler<LoadRequest, LoadRequ
       vehicleTypeId: entity.vehicleTypeId,
       originAddress: entity.route.origin.address,
       originDistrict: entity.route.origin.district,
-      originLat: entity.route.origin.coordinates.latitude,
-      originLng: entity.route.origin.coordinates.longitude,
+      originLatitude: entity.route.origin.coordinates.latitude,
+      originLongitude: entity.route.origin.coordinates.longitude,
       destinationAddress: entity.route.destination.address,
       destinationDistrict: entity.route.destination.district,
-      destinationLat: entity.route.destination.coordinates.latitude,
-      destinationLng: entity.route.destination.coordinates.longitude,
-      distanceKm: entity.route.distanceKm,
+      destinationLatitude: entity.route.destination.coordinates.latitude,
+      destinationLongitude: entity.route.destination.coordinates.longitude,
       weightKg: entity.weightKg,
-      dimLengthM: entity.dimensions.lengthM,
-      dimWidthM: entity.dimensions.widthM,
-      dimHeightM: entity.dimensions.heightM,
+      lengthM: entity.dimensions.lengthM,
+      widthM: entity.dimensions.widthM,
+      heightM: entity.dimensions.heightM,
       cargoType: entity.cargoType,
-      rateAmount: entity.offeredRate.amount,
-      rateCurrency: entity.offeredRate.currency,
+      offeredRateAmount: entity.offeredRate.amount,
+      currency: entity.offeredRate.currency,
       status: entity.status,
-      pickupAt: entity.pickupAt.toISOString(),
-      createdAt: entity.createdAt?.toISOString() ?? null,
-      publishedAt: entity.publishedAt?.toISOString() ?? null,
-      urgent: entity.urgent,
-      cancellationReason: entity.cancellationReason
+      pickupAt: entity.pickupAt.toISOString().slice(0, 19),
+      urgent: entity.urgent
     } as LoadRequestResource);
 
   /**

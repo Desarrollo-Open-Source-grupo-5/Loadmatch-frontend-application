@@ -42,3 +42,23 @@
 .sign-in__submit {
   height: 44px;
 }
+
+.sign-in__register {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lm-color-slate-200);
+  text-align: center;
+}
+
+.sign-in__register p {
+  margin: 0 0 12px;
+  color: var(--lm-color-slate-600);
+  font-size: 14px;
+}
+
+.sign-in__register-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

@@ -22,8 +22,8 @@ export class CarrierAssembler implements BaseAssembler<Carrier, CarrierResource,
       phoneNumber: resource.phoneNumber,
       enablementStatus: resource.enablementStatus,
       reputation: new Reputation({
-        average: resource.reputationAverage,
-        totalRatings: resource.reputationTotalRatings
+        average: resource.reputationAverage ?? 0,
+        totalRatings: resource.reputationTotalRatings ?? 0
       })
     });
 

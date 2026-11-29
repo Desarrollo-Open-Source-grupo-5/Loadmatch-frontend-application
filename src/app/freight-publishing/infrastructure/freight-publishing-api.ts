@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {forkJoin, map, Observable, of, switchMap} from 'rxjs';
+import {catchError, forkJoin, map, Observable, of, switchMap} from 'rxjs';
 import {BaseApi} from '../../shared/infrastructure/base-api';
 import {AssignedCarrier} from '../domain/model/assigned-carrier';
 import {LoadRequest} from '../domain/model/load-request.entity';
@@ -62,6 +62,7 @@ export class FreightPublishingApi extends BaseApi {
    */
   getAssignedCarrier = (loadRequestId: string): Observable<AssignedCarrier | null> =>
     this.tripAssignmentsEndpoint.getByLoadRequestId(loadRequestId).pipe(
+      catchError(() => of([])),
       switchMap(trips => {
         const trip = trips.find(candidate => candidate.loadRequestId === loadRequestId);
         if (!trip) {

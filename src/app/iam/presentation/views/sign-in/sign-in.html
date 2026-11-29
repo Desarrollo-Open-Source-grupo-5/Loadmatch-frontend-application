@@ -46,4 +46,12 @@
       {{ 'sign-in.submit' | translate }}
     </button>
   </form>
+
+  <div class="sign-in__register">
+    <p>{{ 'sign-in.register-prompt' | translate }}</p>
+    <div class="sign-in__register-links">
+      <a mat-stroked-button routerLink="/register/shipper">{{ 'sign-in.register-shipper' | translate }}</a>
+      <a mat-stroked-button routerLink="/register/carrier">{{ 'sign-in.register-carrier' | translate }}</a>
+    </div>
+  </div>
 </section>

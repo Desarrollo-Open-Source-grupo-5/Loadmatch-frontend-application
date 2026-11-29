@@ -16,7 +16,7 @@ export class TripAssignmentsApiEndpoint extends BaseApiEndpoint<TripAssignment, 
    * @param http - The HttpClient to be used for making API requests
    */
   constructor(http: HttpClient) {
-    super(http, `${environment.platformProviderApiBaseUrl}${environment.platformProviderTripsEndpointPath}`,
+    super(http, `${environment.platformApiBaseUrl}${environment.platformProviderTripsEndpointPath}`,
       new TripAssignmentAssembler());
   }
 
