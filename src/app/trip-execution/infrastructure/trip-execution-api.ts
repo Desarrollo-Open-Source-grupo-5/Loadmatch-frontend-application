@@ -20,7 +20,7 @@ import {TripsApiEndpoint} from './trips-api-endpoint';
 @Injectable({providedIn: 'root'})
 export class TripExecutionApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly provider = this.endpoints(environment.platformProviderApiBaseUrl);
+  private readonly provider = this.endpoints(environment.platformApiBaseUrl);
   private readonly platform = this.endpoints(environment.platformApiBaseUrl);
 
   /**

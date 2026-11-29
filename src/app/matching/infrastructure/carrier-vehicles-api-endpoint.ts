@@ -14,7 +14,7 @@ export class CarrierVehiclesApiEndpoint extends BaseApiEndpoint<CarrierVehicle, 
    * Creates an instance of CarrierVehiclesApiEndpoint
    * @param http - The HttpClient to be used for making API requests
    */
-  constructor(http: HttpClient, baseUrl = environment.platformProviderApiBaseUrl) {
+  constructor(http: HttpClient, baseUrl = environment.platformApiBaseUrl) {
     super(http, `${baseUrl}${environment.platformProviderVehiclesEndpointPath}`,
       new CarrierVehicleAssembler());
   }

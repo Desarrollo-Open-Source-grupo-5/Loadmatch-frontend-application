@@ -14,7 +14,7 @@ export class TripLoadRequestsApiEndpoint extends BaseApiEndpoint<TripLoadRequest
    * Creates an instance of TripLoadRequestsApiEndpoint
    * @param http - The HttpClient to be used for making API requests
    */
-  constructor(http: HttpClient, baseUrl = environment.platformProviderApiBaseUrl) {
+  constructor(http: HttpClient, baseUrl = environment.platformApiBaseUrl) {
     super(http, `${baseUrl}${environment.platformProviderLoadRequestsEndpointPath}`,
       new TripLoadRequestAssembler());
   }
