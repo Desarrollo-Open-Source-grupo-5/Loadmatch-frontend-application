@@ -21,8 +21,8 @@ export class ShipperAssembler implements BaseAssembler<Shipper, ShipperResource,
       contactName: resource.contactName,
       phoneNumber: resource.phoneNumber,
       reputation: new Reputation({
-        average: resource.reputationAverage,
-        totalRatings: resource.reputationTotalRatings
+        average: resource.reputationAverage ?? 0,
+        totalRatings: resource.reputationTotalRatings ?? 0
       })
     });
 

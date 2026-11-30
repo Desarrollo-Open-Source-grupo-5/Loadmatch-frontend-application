@@ -5,9 +5,9 @@ import {ValidationStatus} from '../domain/model/validation-status';
  * Document resource exchanged with the `/documents` endpoint (flat JSON, camelCase).
  */
 export interface DocumentResource extends BaseResource {
-  id: number;
-  carrierId: number;
-  documentTypeId: number;
+  id: string;
+  carrierId: string;
+  documentTypeId: string;
   fileName: string;
   validationStatus: ValidationStatus;
   rejectionReasonCode: string | null;
@@ -16,6 +16,18 @@ export interface DocumentResource extends BaseResource {
   expirationDate: string | null;
   uploadedAt: string;
   validatedAt: string | null;
+}
+
+/** Request accepted by the platform's document upload endpoint. */
+export interface UploadDocumentPayload {
+  carrierId: string;
+  documentTypeId: string;
+  documentNumber: string;
+  licensePlate: string | null;
+  expirationDate: string | null;
+  fileName: string;
+  contentType: string;
+  fileBase64: string;
 }
 
 /**

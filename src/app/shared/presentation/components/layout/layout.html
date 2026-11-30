@@ -4,22 +4,29 @@
       <mat-icon>menu</mat-icon>
     </button>
   }
-  <a class="app-toolbar__brand" routerLink="/home">
+  <a class="app-toolbar__brand" routerLink="/sign-in">
     <img src="loadmatch-logo.png" alt="" width="32" height="32"/>
     <span class="app-toolbar__brand-name">{{ 'app.brand-load' | translate }}<span class="app-toolbar__brand-accent">{{ 'app.brand-match' | translate }}</span></span>
   </a>
   <span class="mat-spacer"></span>
+  <app-notification-bell/>
   @if (activeProfile(); as profile) {
     <span class="app-toolbar__profile app-toolbar__label">
       <mat-icon aria-hidden="true">{{ profile.role === 'SHIPPER' ? 'domain' : 'local_shipping' }}</mat-icon>
       <span>{{ profile.displayName }}</span>
     </span>
-    <button mat-stroked-button type="button" (click)="switchProfile()"
-            [attr.aria-label]="'nav.switch-profile' | translate"
-            [matTooltip]="'nav.switch-profile' | translate" [matTooltipDisabled]="!isHandset()">
-      <mat-icon>switch_account</mat-icon>
-      <span class="app-toolbar__label">{{ 'nav.switch-profile' | translate }}</span>
+    <button mat-stroked-button type="button" (click)="signOut()"
+            [attr.aria-label]="'nav.sign-out' | translate"
+            [matTooltip]="'nav.sign-out' | translate" [matTooltipDisabled]="!isHandset()">
+      <mat-icon>logout</mat-icon>
+      <span class="app-toolbar__label">{{ 'nav.sign-out' | translate }}</span>
     </button>
+  } @else {
+    <a mat-stroked-button routerLink="/sign-in" routerLinkActive="app-toolbar__link--active"
+       [attr.aria-label]="'nav.sign-in' | translate">
+      <mat-icon>login</mat-icon>
+      <span class="app-toolbar__label">{{ 'nav.sign-in' | translate }}</span>
+    </a>
   }
   <a mat-button routerLink="/about" routerLinkActive="app-toolbar__link--active"
      [attr.aria-label]="'nav.about' | translate">

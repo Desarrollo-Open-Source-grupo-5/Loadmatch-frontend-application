@@ -10,8 +10,10 @@ import {MatSidenav, MatSidenavContainer, MatSidenavContent} from '@angular/mater
 import {MatTooltip} from '@angular/material/tooltip';
 import {TranslatePipe} from '@ngx-translate/core';
 import {ActiveProfileStore} from '../../../application/active-profile.store';
+import {SessionStore} from '../../../../iam/application/session.store';
 import {LanguageSwitcher} from '../language-switcher/language-switcher';
 import {FooterContent} from '../footer-content/footer-content';
+import {NotificationBell} from '../notification-bell/notification-bell';
 
 /**
  * Entry of the side navigation.
@@ -50,7 +52,8 @@ export interface NavigationOption {
     RouterOutlet,
     TranslatePipe,
     LanguageSwitcher,
-    FooterContent
+    FooterContent,
+    NotificationBell
   ],
   selector: 'app-layout',
   styleUrl: './layout.css',
@@ -58,6 +61,7 @@ export interface NavigationOption {
 })
 export class Layout {
   private readonly activeProfileStore = inject(ActiveProfileStore);
+  private readonly sessionStore = inject(SessionStore);
   private readonly router = inject(Router);
   private readonly breakpointObserver = inject(BreakpointObserver);
 
@@ -117,10 +121,18 @@ export class Layout {
   }
 
   /**
-   * Clears the active profile and returns to the profile chooser.
+   * Clears the active profile and returns to the sign-in view to enter with another account.
    */
   protected switchProfile(): void {
     this.activeProfileStore.clear();
-    this.router.navigate(['/home']).then();
+    this.router.navigate(['/sign-in']).then();
+  }
+
+  /**
+   * Ends the current session and returns to the sign-in view.
+   */
+  protected signOut(): void {
+    this.sessionStore.signOut();
+    this.router.navigate(['/sign-in']).then();
   }
 }

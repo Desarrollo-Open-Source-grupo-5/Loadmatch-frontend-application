@@ -17,6 +17,8 @@
     "documents": "Documents",
     "about": "About",
     "switch-profile": "Switch profile",
+    "sign-in": "Sign in",
+    "sign-out": "Sign out",
     "language": "Preferred language",
     "language-en": "English",
     "language-es": "Spanish"
@@ -154,11 +156,50 @@
       "REJECTED": "What to do: upload a new file.",
       "EXPIRED": "What to do: upload the renewed document."
     },
-    "upload": "Upload file"
+    "download": "Download",
+    "download-failed": "The document could not be downloaded.",
+    "load-error": "The documents could not be loaded. Try again.",
+    "upload": {
+      "open": "Upload file",
+      "submit": "Upload document",
+      "cancel": "Cancel",
+      "document-number": "Document number",
+      "number-required": "Enter a document number.",
+      "date-required": "Enter the expiration date.",
+      "plate": "Vehicle plate",
+      "plate-invalid": "Enter a vehicle plate in ABC-123 format.",
+      "file": "File",
+      "file-help": "PDF, JPG or PNG, up to 5 MB.",
+      "invalid-type": "Select a PDF, JPG or PNG file.",
+      "file-too-large": "Select a file of 5 MB or less.",
+      "empty-file": "Select a file that is not empty.",
+      "file-required": "Select a file.",
+      "uploading": "Uploading document…",
+      "saved": "Document uploaded. Check its validation status below.",
+      "failed": "The document could not be uploaded. Verify the file and try again."
+    }
   },
   "home": {
     "title": "Welcome to LoadMatch",
     "content": "LoadMatch connects companies that need to move cargo with carriers that have available capacity across Peru."
+  },
+  "sign-in": {
+    "title": "Sign in to LoadMatch",
+    "subtitle": "Enter with the email and password of your shipper or carrier account.",
+    "email": "Email",
+    "password": "Password",
+    "show-password": "Show password",
+    "hide-password": "Hide password",
+    "submit": "Sign in",
+    "register-prompt": "Don't have an account yet?",
+    "register-shipper": "Register as Shipper",
+    "register-carrier": "Register as Carrier",
+    "error": {
+      "required": "This field is required",
+      "email": "Enter a valid email address",
+      "invalid-credentials": "The email or password is incorrect.",
+      "unavailable": "The LoadMatch Platform is not available. Check that the backend is running and try again."
+    }
   },
   "profiles": {
     "enter-as-shipper": "Enter as Shipper",
@@ -287,6 +328,7 @@
     "delivered-title": "The carrier reported the delivery",
     "delivered-message": "Delivered on {{date}}. Confirm the receipt to close the service.",
     "confirm-receipt": "Confirm receipt",
+    "confirm-error": "Could not confirm receipt. Please try again.",
     "delayed-message": "The carrier reported a delay on {{date}}.",
     "section-service": "Route and service",
     "origin": "Origin",
@@ -361,6 +403,13 @@
     "min-rate-hint": "Leave it empty to see every rate.",
     "clear-filters": "Clear filters"
   },
+  "matching": {
+    "carrier-not-enabled": "Complete your document validation before accepting this trip.",
+    "go-to-documents": "Go to My Documents",
+    "no-matching-vehicle": "You need an active vehicle that meets the load requirements.",
+    "accept-failed": "The trip could not be accepted. Try again.",
+    "load-error": "The load information could not be loaded. Try again."
+  },
   "available-load-detail": {
     "back": "Back to Find Loads",
     "title": "{{origin}} → {{destination}}",
@@ -385,6 +434,42 @@
     "shipper-hint": "The shipper's contact details are shared once you accept the trip.",
     "unavailable-title": "This load is no longer available",
     "unavailable-message": "Another carrier already took it, so it was removed from your search results."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "unread-label": "Notifications ({{count}} unread)",
+    "urgent": "Urgent",
+    "empty": "You have no notifications.",
+    "close": "Close",
+    "retry": "Try again",
+    "errors": {
+      "list": "Could not load notifications.",
+      "mark-read": "Could not mark the notifications as read."
+    }
+  },
+  "trip-incidents": {
+    "title": "Trip incidents",
+    "loading": "Loading incidents…",
+    "empty": "No incidents have been reported for this trip.",
+    "list-error": "Could not load the incidents.",
+    "retry": "Try again",
+    "report": "Report incident",
+    "type-label": "Incident type",
+    "description-label": "Description (optional)",
+    "evidence": "Evidence photo (JPG or PNG, up to 5 MB)",
+    "evidence-type-error": "Choose a JPG or PNG photo.",
+    "evidence-size-error": "Choose a photo that is not empty and is no larger than 5 MB.",
+    "report-error": "Could not report the incident. Check the trip status and the selected photo, then try again.",
+    "reported": "Incident reported. The trip is now delayed.",
+    "download": "Download evidence",
+    "download-error": "Could not download the evidence.",
+    "cancel": "Cancel",
+    "submitting": "Reporting…",
+    "type": {
+      "ROAD_BLOCKAGE": "Road blockage",
+      "MECHANICAL_FAILURE": "Mechanical failure",
+      "ACCIDENT": "Accident"
+    }
   },
   "carrier-trips": {
     "title": "My trips",
@@ -438,5 +523,106 @@
   "footer": {
     "company": "CargoLink Labs",
     "rights": "All rights reserved."
+  },
+  "shipper-register": {
+    "title": "Register your company",
+    "subtitle": "Create a shipper account to publish load requests.",
+    "email": "Email",
+    "password": "Password",
+    "ruc": "RUC (11 digits)",
+    "business-name": "Business name",
+    "contact-name": "Contact name",
+    "phone-number": "Phone number",
+    "street": "Street address",
+    "district": "District",
+    "province": "Province",
+    "department": "Department",
+    "submit": "Create company account",
+    "back-to-sign-in": "Back to sign in",
+    "success": "Company registered successfully. Redirecting to sign in...",
+    "error": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "password-length": "Password must be at least 6 characters.",
+      "ruc-format": "RUC must have 11 digits.",
+      "duplicate": "A company with this RUC or email is already registered.",
+      "invalid": "Please verify the entered company data.",
+      "unavailable": "Could not complete registration. Try again."
+    }
+  },
+  "carrier-register": {
+    "title": "Register as a carrier",
+    "subtitle": "Create your driver profile and register your vehicle.",
+    "section-personal": "Personal and license details",
+    "section-vehicle": "Vehicle details",
+    "email": "Email",
+    "password": "Password",
+    "first-names": "First names",
+    "last-names": "Last names",
+    "dni": "DNI (8 digits)",
+    "phone-number": "Phone number",
+    "license-number": "License number",
+    "license-category": "License category",
+    "license-expiration": "License expiration date",
+    "operating-zone": "Operating zone",
+    "vehicle-type": "Vehicle type",
+    "license-plate": "License plate",
+    "brand": "Brand",
+    "model": "Model",
+    "manufacture-year": "Manufacture year",
+    "payload-kg": "Payload capacity (kg)",
+    "submit": "Create carrier account",
+    "back-to-sign-in": "Back to sign in",
+    "success": "Carrier registered successfully. Redirecting to sign in...",
+    "error": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "password-length": "Password must be at least 6 characters.",
+      "dni-format": "DNI must have 8 digits.",
+      "plate-format": "License plate must follow ABC-123 format.",
+      "payload-min": "Payload capacity must be greater than 0.",
+      "duplicate": "A carrier with this DNI or email is already registered.",
+      "invalid": "Please verify the entered carrier or vehicle data.",
+      "unavailable": "Could not complete registration. Try again."
+    }
+  },
+  "rating": {
+    "shipper-title": "Rate the carrier",
+    "shipper-subtitle": "Share your experience about this completed trip.",
+    "carrier-title": "Rate the shipper",
+    "carrier-subtitle": "Share your experience with this company after payment.",
+    "score-label": "Rating from 1 to 5 stars",
+    "comment": "Comment (optional)",
+    "submit": "Submit rating",
+    "success": "Rating submitted successfully. Redirecting...",
+    "error": {
+      "comment-length": "Comment cannot exceed 500 characters.",
+      "already-rated": "You have already rated this trip.",
+      "not-eligible": "This trip is not eligible for rating yet.",
+      "missing-context": "Missing trip or active profile information.",
+      "unavailable": "Could not submit rating. Try again."
+    }
+  },
+  "payment": {
+    "title": "Pay completed trip",
+    "subtitle": "Enter the approved payment order details to settle this trip.",
+    "amount-label": "Total amount (PEN)",
+    "method-label": "Payment method",
+    "method-card": "Card",
+    "token-label": "Payment order token",
+    "token-placeholder": "PayPal order ID or card token",
+    "submit": "Confirm payment",
+    "success-title": "Payment completed",
+    "success-body": "Your payment was registered. Redirecting to rate the carrier...",
+    "go-to-rating": "Rate carrier",
+    "error": {
+      "invalid-amount": "Enter a valid amount greater than 0.",
+      "token-required": "Payment token is required.",
+      "missing-trip": "Missing trip identifier.",
+      "rejected": "Payment was rejected by the gateway. Try another order.",
+      "already-paid": "This trip has already been paid.",
+      "not-eligible": "This trip is not eligible for payment yet.",
+      "unavailable": "Could not process payment. Try again."
+    }
   }
 }

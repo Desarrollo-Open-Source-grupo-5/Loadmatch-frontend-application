@@ -15,7 +15,7 @@ export class CarrierContactsApiEndpoint extends BaseApiEndpoint<CarrierContact, 
    * @param http - The HttpClient to be used for making API requests
    */
   constructor(http: HttpClient) {
-    super(http, `${environment.platformProviderApiBaseUrl}${environment.platformProviderCarriersEndpointPath}`,
+    super(http, `${environment.platformApiBaseUrl}${environment.platformProviderCarriersEndpointPath}`,
       new CarrierContactAssembler());
   }
 }

@@ -17,6 +17,8 @@
     "documents": "Documentos",
     "about": "Acerca de",
     "switch-profile": "Cambiar perfil",
+    "sign-in": "Iniciar sesión",
+    "sign-out": "Cerrar sesión",
     "language": "Idioma preferido",
     "language-en": "Inglés",
     "language-es": "Español"
@@ -154,11 +156,50 @@
       "REJECTED": "Qué hacer: sube un nuevo archivo.",
       "EXPIRED": "Qué hacer: sube el documento renovado."
     },
-    "upload": "Subir archivo"
+    "download": "Descargar",
+    "download-failed": "No se pudo descargar el documento.",
+    "load-error": "No se pudieron cargar los documentos. Inténtalo de nuevo.",
+    "upload": {
+      "open": "Subir archivo",
+      "submit": "Subir documento",
+      "cancel": "Cancelar",
+      "document-number": "Número de documento",
+      "number-required": "Ingresa un número de documento.",
+      "date-required": "Ingresa la fecha de vencimiento.",
+      "plate": "Placa del vehículo",
+      "plate-invalid": "Ingresa una placa con el formato ABC-123.",
+      "file": "Archivo",
+      "file-help": "PDF, JPG o PNG, hasta 5 MB.",
+      "invalid-type": "Selecciona un archivo PDF, JPG o PNG.",
+      "file-too-large": "Selecciona un archivo de 5 MB como máximo.",
+      "empty-file": "Selecciona un archivo que tenga contenido.",
+      "file-required": "Selecciona un archivo.",
+      "uploading": "Subiendo documento…",
+      "saved": "Documento cargado. Consulta su estado de validación abajo.",
+      "failed": "No se pudo subir el documento. Revisa el archivo e inténtalo de nuevo."
+    }
   },
   "home": {
     "title": "Bienvenido a LoadMatch",
     "content": "LoadMatch conecta a las empresas que necesitan trasladar carga con transportistas que tienen capacidad disponible en todo el Perú."
+  },
+  "sign-in": {
+    "title": "Inicia sesión en LoadMatch",
+    "subtitle": "Ingresa con el correo y la contraseña de tu cuenta de empresa o de transportista.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "show-password": "Mostrar contraseña",
+    "hide-password": "Ocultar contraseña",
+    "submit": "Iniciar sesión",
+    "register-prompt": "¿Aún no tienes una cuenta?",
+    "register-shipper": "Registrar Empresa",
+    "register-carrier": "Registrar Transportista",
+    "error": {
+      "required": "Este campo es obligatorio",
+      "email": "Ingresa un correo electrónico válido",
+      "invalid-credentials": "El correo o la contraseña son incorrectos.",
+      "unavailable": "La plataforma LoadMatch no está disponible. Verifica que el backend esté en ejecución e inténtalo de nuevo."
+    }
   },
   "profiles": {
     "enter-as-shipper": "Ingresar como Empresa",
@@ -287,6 +328,7 @@
     "delivered-title": "El transportista reportó la entrega",
     "delivered-message": "Entregada el {{date}}. Confirma la recepción para cerrar el servicio.",
     "confirm-receipt": "Confirmar recepción",
+    "confirm-error": "No se pudo confirmar la recepción. Inténtalo de nuevo.",
     "delayed-message": "El transportista reportó un retraso el {{date}}.",
     "section-service": "Ruta y servicio",
     "origin": "Origen",
@@ -361,6 +403,13 @@
     "min-rate-hint": "Déjala vacía para ver todas las tarifas.",
     "clear-filters": "Limpiar filtros"
   },
+  "matching": {
+    "carrier-not-enabled": "Completa la validación de tus documentos antes de aceptar este viaje.",
+    "go-to-documents": "Ir a Mis documentos",
+    "no-matching-vehicle": "Necesitas un vehículo activo que cumpla los requisitos del flete.",
+    "accept-failed": "No se pudo aceptar el viaje. Inténtalo de nuevo.",
+    "load-error": "No se pudo cargar la información del flete. Inténtalo de nuevo."
+  },
   "available-load-detail": {
     "back": "Volver a Buscar Fletes",
     "title": "{{origin}} → {{destination}}",
@@ -385,6 +434,42 @@
     "shipper-hint": "Los datos de contacto de la empresa se comparten cuando aceptas el viaje.",
     "unavailable-title": "Este flete ya no está disponible",
     "unavailable-message": "Otro transportista ya lo tomó, por lo que se retiró de tus resultados de búsqueda."
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "unread-label": "Notificaciones ({{count}} sin leer)",
+    "urgent": "Urgente",
+    "empty": "No tienes notificaciones.",
+    "close": "Cerrar",
+    "retry": "Volver a intentar",
+    "errors": {
+      "list": "No se pudieron cargar las notificaciones.",
+      "mark-read": "No se pudieron marcar las notificaciones como leídas."
+    }
+  },
+  "trip-incidents": {
+    "title": "Incidentes del viaje",
+    "loading": "Cargando incidentes…",
+    "empty": "Todavía no se han reportado incidentes para este viaje.",
+    "list-error": "No se pudieron cargar los incidentes.",
+    "retry": "Volver a intentar",
+    "report": "Reportar incidente",
+    "type-label": "Tipo de incidente",
+    "description-label": "Descripción (opcional)",
+    "evidence": "Foto de evidencia (JPG o PNG, hasta 5 MB)",
+    "evidence-type-error": "Selecciona una foto JPG o PNG.",
+    "evidence-size-error": "Selecciona una foto que no esté vacía y pese como máximo 5 MB.",
+    "report-error": "No se pudo reportar el incidente. Revisa el estado del viaje y la foto e inténtalo de nuevo.",
+    "reported": "Incidente reportado. El viaje ahora figura con retraso.",
+    "download": "Descargar evidencia",
+    "download-error": "No se pudo descargar la evidencia.",
+    "cancel": "Cancelar",
+    "submitting": "Reportando…",
+    "type": {
+      "ROAD_BLOCKAGE": "Bloqueo de carretera",
+      "MECHANICAL_FAILURE": "Falla mecánica",
+      "ACCIDENT": "Accidente"
+    }
   },
   "carrier-trips": {
     "title": "Mis viajes",
@@ -438,5 +523,106 @@
   "footer": {
     "company": "CargoLink Labs",
     "rights": "Todos los derechos reservados."
+  },
+  "shipper-register": {
+    "title": "Registra tu empresa",
+    "subtitle": "Crea una cuenta de empresa para publicar solicitudes de transporte.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "ruc": "RUC (11 dígitos)",
+    "business-name": "Razón social",
+    "contact-name": "Nombre de contacto",
+    "phone-number": "Teléfono",
+    "street": "Dirección",
+    "district": "Distrito",
+    "province": "Provincia",
+    "department": "Departamento",
+    "submit": "Crear cuenta de empresa",
+    "back-to-sign-in": "Volver a iniciar sesión",
+    "success": "Empresa registrada correctamente. Redirigiendo a inicio de sesión...",
+    "error": {
+      "required": "Este campo es obligatorio.",
+      "email": "Ingresa un correo electrónico válido.",
+      "password-length": "La contraseña debe tener al menos 6 caracteres.",
+      "ruc-format": "El RUC debe tener 11 dígitos.",
+      "duplicate": "Ya existe una empresa registrada con ese RUC o correo.",
+      "invalid": "Verifica los datos ingresados de la empresa.",
+      "unavailable": "No se pudo completar el registro. Inténtalo de nuevo."
+    }
+  },
+  "carrier-register": {
+    "title": "Regístrate como transportista",
+    "subtitle": "Crea tu perfil de conductor y registra tu vehículo.",
+    "section-personal": "Datos personales y licencia",
+    "section-vehicle": "Datos del vehículo",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "first-names": "Nombres",
+    "last-names": "Apellidos",
+    "dni": "DNI (8 dígitos)",
+    "phone-number": "Teléfono",
+    "license-number": "Número de licencia",
+    "license-category": "Categoría de licencia",
+    "license-expiration": "Fecha de vencimiento de licencia",
+    "operating-zone": "Zona de operación",
+    "vehicle-type": "Tipo de vehículo",
+    "license-plate": "Placa",
+    "brand": "Marca",
+    "model": "Modelo",
+    "manufacture-year": "Año de fabricación",
+    "payload-kg": "Capacidad de carga (kg)",
+    "submit": "Crear cuenta de transportista",
+    "back-to-sign-in": "Volver a iniciar sesión",
+    "success": "Transportista registrado correctamente. Redirigiendo a inicio de sesión...",
+    "error": {
+      "required": "Este campo es obligatorio.",
+      "email": "Ingresa un correo electrónico válido.",
+      "password-length": "La contraseña debe tener al menos 6 caracteres.",
+      "dni-format": "El DNI debe tener 8 dígitos.",
+      "plate-format": "La placa debe tener formato ABC-123.",
+      "payload-min": "La capacidad debe ser mayor que 0.",
+      "duplicate": "Ya existe un transportista registrado con ese DNI o correo.",
+      "invalid": "Verifica los datos ingresados del transportista o vehículo.",
+      "unavailable": "No se pudo completar el registro. Inténtalo de nuevo."
+    }
+  },
+  "rating": {
+    "shipper-title": "Califica al transportista",
+    "shipper-subtitle": "Comparte tu experiencia sobre este viaje completado.",
+    "carrier-title": "Califica a la empresa",
+    "carrier-subtitle": "Comparte tu experiencia con la empresa tras el pago.",
+    "score-label": "Calificación de 1 a 5 estrellas",
+    "comment": "Comentario (opcional)",
+    "submit": "Enviar calificación",
+    "success": "Calificación enviada correctamente. Redirigiendo...",
+    "error": {
+      "comment-length": "El comentario no puede superar los 500 caracteres.",
+      "already-rated": "Ya calificaste este viaje.",
+      "not-eligible": "Este viaje aún no cumple los requisitos para calificarse.",
+      "missing-context": "Falta información del viaje o del perfil activo.",
+      "unavailable": "No se pudo enviar la calificación. Inténtalo de nuevo."
+    }
+  },
+  "payment": {
+    "title": "Pagar viaje completado",
+    "subtitle": "Ingresa los datos de la orden aprobada para liquidar este viaje.",
+    "amount-label": "Monto total (PEN)",
+    "method-label": "Método de pago",
+    "method-card": "Tarjeta",
+    "token-label": "Token de orden de pago",
+    "token-placeholder": "ID de orden de PayPal o token",
+    "submit": "Confirmar pago",
+    "success-title": "Pago completado",
+    "success-body": "Tu pago fue registrado. Redirigiendo para calificar al transportista...",
+    "go-to-rating": "Calificar transportista",
+    "error": {
+      "invalid-amount": "Ingresa un monto válido mayor que 0.",
+      "token-required": "El token de pago es obligatorio.",
+      "missing-trip": "Falta el identificador del viaje.",
+      "rejected": "El pago fue rechazado por la pasarela. Intenta con otra orden.",
+      "already-paid": "Este viaje ya fue pagado.",
+      "not-eligible": "Este viaje aún no cumple los requisitos para pagarse.",
+      "unavailable": "No se pudo procesar el pago. Inténtalo de nuevo."
+    }
   }
 }

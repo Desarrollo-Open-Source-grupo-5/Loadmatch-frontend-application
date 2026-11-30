@@ -15,7 +15,7 @@ export class LoadRequestsApiEndpoint extends BaseApiEndpoint<LoadRequest, LoadRe
    * @param http - The HttpClient to be used for making API requests
    */
   constructor(http: HttpClient) {
-    super(http, `${environment.platformProviderApiBaseUrl}${environment.platformProviderLoadRequestsEndpointPath}`,
+    super(http, `${environment.platformApiBaseUrl}${environment.platformProviderLoadRequestsEndpointPath}`,
       new LoadRequestAssembler());
   }
 }

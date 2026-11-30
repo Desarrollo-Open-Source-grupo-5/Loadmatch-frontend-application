@@ -62,7 +62,7 @@ export class TripOverview {
   /**
    * Identifier of the trip.
    */
-  get id(): number {
+  get id(): string {
     return this.#trip.id;
   }
 
@@ -78,6 +78,10 @@ export class TripOverview {
    */
   get loadRequest(): TripLoadRequest {
     return this.#loadRequest;
+  }
+
+  get pickupAt(): Date {
+    return this.#trip.pickupAt ?? this.#loadRequest.pickupAt;
   }
 
   /**

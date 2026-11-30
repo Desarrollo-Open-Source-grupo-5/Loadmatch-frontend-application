@@ -1,4 +1,7 @@
-import {Component, computed, effect, inject, untracked} from '@angular/core';
+import {Component, computed, DestroyRef, effect, inject, signal, untracked} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {finalize} from 'rxjs';
+import {TripExecutionApi} from '../../../infrastructure/trip-execution-api';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
@@ -10,6 +13,8 @@ import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized
 import {LocalizedNumberPipe} from '../../../../shared/presentation/pipes/localized-number.pipe';
 import {TripExecutionStore} from '../../../application/trip-execution.store';
 import {TripStatus} from '../../../domain/model/trip-status';
+import {isPlatformId} from '../../../domain/model/platform-id';
+import {TripIncidents} from '../../components/trip-incidents/trip-incidents';
 import {TripStatusChip} from '../../components/trip-status-chip/trip-status-chip';
 
 /**
@@ -45,6 +50,7 @@ export interface TrackingStep {
     LocalizedDatePipe,
     LocalizedNumberPipe,
     TripStatusChip,
+    TripIncidents,
     ProfileRequired
   ],
   selector: 'app-load-tracking',
@@ -52,6 +58,7 @@ export interface TrackingStep {
   templateUrl: './load-tracking.html',
 })
 export class LoadTracking {
+  protected readonly isPlatformId = isPlatformId;
   private static readonly CURRENT_STEP_ICONS: Partial<Record<TripStatus, string>> = {
     DELAYED: 'schedule',
     DISPUTED: 'report',
@@ -60,6 +67,26 @@ export class LoadTracking {
 
   private readonly activeProfileStore = inject(ActiveProfileStore);
   private readonly route = inject(ActivatedRoute);
+  private readonly api = inject(TripExecutionApi);
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly confirming = signal(false);
+  protected readonly confirmationFailed = signal(false);
+
+  protected confirmReceipt(): void {
+    const item = this.store.trackedTrip();
+    const shipperId = this.activeProfileStore.shipperId();
+    if (!shipperId || !item || item.trip.status !== 'DELIVERED' || item.loadRequest.shipperId !== shipperId || this.confirming()) return;
+
+    this.confirming.set(true);
+    this.confirmationFailed.set(false);
+    this.api.confirmReceipt(item.id).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.confirming.set(false))
+    ).subscribe({
+      next: () => this.store.loadTrackingByLoadRequest(item.loadRequest.id, shipperId),
+      error: () => this.confirmationFailed.set(true)
+    });
+  }
 
   /**
    * Trip Execution store.
@@ -74,7 +101,7 @@ export class LoadTracking {
   /**
    * Load request identifier taken from the route, or null when it is not a valid identifier.
    */
-  protected readonly loadRequestId: number | null = this.parseId(this.route.snapshot.paramMap.get('loadRequestId'));
+  protected readonly loadRequestId: string | null = this.parseId(this.route.snapshot.paramMap.get('loadRequestId'));
 
   /**
    * Timeline of the tracked trip: its status changes, oldest first, followed by the pending steps.
@@ -138,8 +165,7 @@ export class LoadTracking {
    * @param id - Raw route parameter.
    * @returns The numeric identifier, or null when absent or invalid.
    */
-  private parseId(id: string | null): number | null {
-    const parsed = Number(id);
-    return id !== null && Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+  private parseId(id: string | null): string | null {
+    return id !== null && id.trim().length > 0 ? id : null;
   }
 }

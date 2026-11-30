@@ -6,6 +6,7 @@ import {Document} from '../domain/model/document.entity';
 import {DocumentType} from '../domain/model/document-type.entity';
 import {DocumentsApiEndpoint} from './documents-api-endpoint';
 import {DocumentTypesApiEndpoint} from './document-types-api-endpoint';
+import {UploadDocumentPayload} from './documents-response';
 
 /**
  * Infrastructure facade for the Document Validation context: the document type catalog and the documents of a
@@ -29,6 +30,15 @@ export class DocumentsApi extends BaseApi {
    * @param carrierId - Carrier identifier.
    * @returns Stream with the carrier's documents.
    */
-  getCarrierDocuments = (carrierId: number): Observable<Document[]> =>
+  getCarrierDocuments = (carrierId: string): Observable<Document[]> =>
     this.documentsEndpoint.getByCarrierId(carrierId);
+
+  uploadDocument = (payload: UploadDocumentPayload): Observable<Document> =>
+    this.documentsEndpoint.upload(payload);
+
+  getDocumentFileUrl = (documentId: string): string =>
+    this.documentsEndpoint.getDocumentFileUrl(documentId);
+
+  downloadDocument = (documentId: string): Observable<Blob> =>
+    this.http.get(this.getDocumentFileUrl(documentId), {responseType: 'blob'});
 }

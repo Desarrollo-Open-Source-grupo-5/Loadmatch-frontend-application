@@ -15,7 +15,7 @@ export class VehicleTypesApiEndpoint extends BaseApiEndpoint<VehicleType, Vehicl
    * @param http - The HttpClient to be used for making API requests
    */
   constructor(http: HttpClient) {
-    super(http, `${environment.platformProviderApiBaseUrl}${environment.platformProviderVehicleTypesEndpointPath}`,
+    super(http, `${environment.platformApiBaseUrl}${environment.platformProviderVehicleTypesEndpointPath}`,
       new VehicleTypeAssembler());
   }
 }
