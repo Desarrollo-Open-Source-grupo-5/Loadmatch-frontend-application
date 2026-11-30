@@ -1,4 +1,5 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
+import {Observable, tap} from 'rxjs';
 import {HttpErrorResponse} from '@angular/common/http';
 import {AuthenticatedUser} from '../domain/model/authenticated-user.entity';
 import {SignInCredentials} from '../domain/model/sign-in-credentials';
@@ -64,6 +65,13 @@ export class SessionStore {
    */
   readonly signInError = this.signInErrorSignal.asReadonly();
 
+  authenticate(credentials: SignInCredentials): Observable<AuthenticatedUser> {
+    return this.iamApi.signIn(credentials).pipe(tap(user => {
+      this.currentUserSignal.set(user);
+      SessionStore.persist(user);
+    }));
+  }
+
   /**
    * Authenticates the user and keeps the session in the browser.
    * @param credentials - Email address and password.
@@ -72,10 +80,8 @@ export class SessionStore {
   signIn = (credentials: SignInCredentials, onSuccess?: (user: AuthenticatedUser) => void): void => {
     this.signingInSignal.set(true);
     this.signInErrorSignal.set(null);
-    this.iamApi.signIn(credentials).subscribe({
+    this.authenticate(credentials).subscribe({
       next: user => {
-        this.currentUserSignal.set(user);
-        SessionStore.persist(user);
         this.signingInSignal.set(false);
         onSuccess?.(user);
       },

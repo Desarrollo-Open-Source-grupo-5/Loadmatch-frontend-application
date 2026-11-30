@@ -551,6 +551,9 @@
     }
   },
   "carrier-register": {
+    "vehicle-title": "Registrar vehículo",
+    "vehicle-subtitle": "Completa los datos de tu vehículo para vincularlo a tu cuenta.",
+    "retry": "Reintentar",
     "title": "Regístrate como transportista",
     "subtitle": "Crea tu perfil de conductor y registra tu vehículo.",
     "section-personal": "Datos personales y licencia",
@@ -573,15 +576,20 @@
     "payload-kg": "Capacidad de carga (kg)",
     "submit": "Crear cuenta de transportista",
     "back-to-sign-in": "Volver a iniciar sesión",
-    "success": "Transportista registrado correctamente. Redirigiendo a inicio de sesión...",
     "error": {
       "required": "Este campo es obligatorio.",
       "email": "Ingresa un correo electrónico válido.",
-      "password-length": "La contraseña debe tener al menos 6 caracteres.",
+      "password-length": "La contraseña debe tener al menos 8 caracteres.",
+      "phone-format": "Ingresa los 9 dígitos del teléfono.",
+      "year": "Revisa el año de fabricación.",
+      "payload-max": "Este tipo de vehículo admite hasta {{max}} kg.",
+      "plate-taken": "La placa ya está registrada. Verifica la placa y vuelve a intentarlo con tu cuenta actual.",
+      "vehicle": "Tu cuenta ya existe. Revisa los datos del vehículo y vuelve a intentar registrarlo.",
+      "sign-in": "Tu cuenta ya se creó. Inicia sesión y elige «Registrar vehículo» en Buscar fletes.",
       "dni-format": "El DNI debe tener 8 dígitos.",
       "plate-format": "La placa debe tener formato ABC-123.",
       "payload-min": "La capacidad debe ser mayor que 0.",
-      "duplicate": "Ya existe un transportista registrado con ese DNI o correo.",
+      "duplicate": "Este DNI o correo ya está registrado. Si la cuenta es tuya, inicia sesión para completar el registro de tu vehículo.",
       "invalid": "Verifica los datos ingresados del transportista o vehículo.",
       "unavailable": "No se pudo completar el registro. Inténtalo de nuevo."
     }

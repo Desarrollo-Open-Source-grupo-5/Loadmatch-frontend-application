@@ -24,6 +24,8 @@ export class MatchingStore {
   private readonly activeProfileStore = inject(ActiveProfileStore);
   private readonly matchingService = new MatchingService();
   private loadsRequest?: Subscription;
+  private vehiclesRequest?: Subscription;
+  readonly carrierVehiclesLoaded = signal(false);
 
   readonly isPlatformCarrier = computed(() => {
     const carrierId = this.activeProfileStore.carrierId();
@@ -136,6 +138,7 @@ export class MatchingStore {
     effect(() => {
       const carrierId = this.activeProfileStore.carrierId();
       untracked(() => {
+        this.carrierVehiclesLoaded.set(false);
         this.carrierVehiclesSignal.set([]);
         this.vehicleTypesSignal.set([]);
         this.loadVehicleTypes(carrierId);
@@ -253,12 +256,15 @@ export class MatchingStore {
    * Loads the vehicles of a carrier from the API.
    * @param carrierId - Carrier identifier.
    */
-  private loadCarrierVehicles = (carrierId: string): void => {
-    this.matchingApi.getCarrierVehicles(carrierId).subscribe({
+  loadCarrierVehicles = (carrierId: string): void => {
+    this.vehiclesRequest?.unsubscribe();
+    this.carrierVehiclesLoaded.set(false);
+    this.vehiclesRequest = this.matchingApi.getCarrierVehicles(carrierId).subscribe({
       next: vehicles => {
         // Ignore late responses that belong to a previously active carrier.
         if (this.activeProfileStore.carrierId() === carrierId) {
           this.carrierVehiclesSignal.set(vehicles);
+          this.carrierVehiclesLoaded.set(true);
         }
       },
       error: err => this.errorSignal.set(this.formatError(err, 'Failed to load carrier vehicles'))

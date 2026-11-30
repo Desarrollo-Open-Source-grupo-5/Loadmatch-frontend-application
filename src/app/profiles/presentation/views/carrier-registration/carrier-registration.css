@@ -38,14 +38,10 @@
 }
 
 .register__banner--error {
-  background-color: var(--lm-color-error);
+  background-color: var(--lm-status-cancelled-bg);
   color: var(--lm-color-error-text);
 }
 
-.register__banner--success {
-  background-color: #e8f5e9;
-  color: #1b5e20;
-}
 
 .register__form {
   display: flex;
