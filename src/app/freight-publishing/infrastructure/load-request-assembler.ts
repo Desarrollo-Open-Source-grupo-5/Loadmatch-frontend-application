@@ -92,7 +92,8 @@ export class LoadRequestAssembler implements BaseAssembler<LoadRequest, LoadRequ
       status: entity.status,
       // The platform expects the local pickup time without an offset (LocalDateTime).
       pickupAt: formatDate(entity.pickupAt, "yyyy-MM-dd'T'HH:mm:ss", 'en-US'),
-      urgent: entity.urgent
+      urgent: entity.urgent,
+      cancellationReason: entity.cancellationReason
     } as LoadRequestResource);
 
   /**

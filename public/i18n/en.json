@@ -25,7 +25,7 @@
   },
   "common": {
     "loading": "Loading",
-    "api-error": "The data could not be loaded. Check that the mock API is running (npm run api) and try again.",
+    "api-error": "Could not load the data. Try again.",
     "close": "Close",
     "kg": "kg",
     "m": "m",
@@ -75,7 +75,7 @@
     "view-carrier": "View assigned carrier",
     "view-detail": "View request details",
     "summary": "The information is incomplete. Complete or correct these fields:",
-    "save-error": "The load request could not be saved. Check that the mock API is running and try again.",
+    "save-error": "Could not save this load. Refresh its details and try again.",
     "section-route": "Route",
     "origin-location": "Origin (city or district)",
     "origin-address": "Pickup address",

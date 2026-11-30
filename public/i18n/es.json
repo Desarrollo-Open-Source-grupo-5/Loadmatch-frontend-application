@@ -25,7 +25,7 @@
   },
   "common": {
     "loading": "Cargando",
-    "api-error": "No se pudieron cargar los datos. Verifica que la API simulada esté en ejecución (npm run api) e inténtalo de nuevo.",
+    "api-error": "No se pudieron cargar los datos. Vuelve a intentarlo.",
     "close": "Cerrar",
     "kg": "kg",
     "m": "m",
@@ -75,7 +75,7 @@
     "view-carrier": "Ver transportista asignado",
     "view-detail": "Ver detalle de la solicitud",
     "summary": "La información está incompleta. Completa o corrige estos campos:",
-    "save-error": "No se pudo guardar la solicitud. Verifica que la API simulada esté en ejecución e inténtalo de nuevo.",
+    "save-error": "No se pudo guardar la solicitud. Actualiza el detalle y vuelve a intentarlo.",
     "section-route": "Ruta",
     "origin-location": "Origen (ciudad o distrito)",
     "origin-address": "Dirección de recojo",
