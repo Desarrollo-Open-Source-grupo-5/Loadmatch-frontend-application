@@ -328,6 +328,7 @@
     "delivered-title": "The carrier reported the delivery",
     "delivered-message": "Delivered on {{date}}. Confirm the receipt to close the service.",
     "confirm-receipt": "Confirm receipt",
+    "confirm-error": "Could not confirm receipt. Please try again.",
     "delayed-message": "The carrier reported a delay on {{date}}.",
     "section-service": "Route and service",
     "origin": "Origin",

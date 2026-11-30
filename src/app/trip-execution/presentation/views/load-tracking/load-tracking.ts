@@ -1,4 +1,7 @@
-import {Component, computed, effect, inject, untracked} from '@angular/core';
+import {Component, computed, DestroyRef, effect, inject, signal, untracked} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {finalize} from 'rxjs';
+import {TripExecutionApi} from '../../../infrastructure/trip-execution-api';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
@@ -64,6 +67,26 @@ export class LoadTracking {
 
   private readonly activeProfileStore = inject(ActiveProfileStore);
   private readonly route = inject(ActivatedRoute);
+  private readonly api = inject(TripExecutionApi);
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly confirming = signal(false);
+  protected readonly confirmationFailed = signal(false);
+
+  protected confirmReceipt(): void {
+    const item = this.store.trackedTrip();
+    const shipperId = this.activeProfileStore.shipperId();
+    if (!shipperId || !item || item.trip.status !== 'DELIVERED' || item.loadRequest.shipperId !== shipperId || this.confirming()) return;
+
+    this.confirming.set(true);
+    this.confirmationFailed.set(false);
+    this.api.confirmReceipt(item.id).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.confirming.set(false))
+    ).subscribe({
+      next: () => this.store.loadTrackingByLoadRequest(item.loadRequest.id, shipperId),
+      error: () => this.confirmationFailed.set(true)
+    });
+  }
 
   /**
    * Trip Execution store.

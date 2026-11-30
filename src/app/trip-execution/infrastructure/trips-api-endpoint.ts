@@ -37,4 +37,8 @@ export class TripsApiEndpoint extends BaseApiEndpoint<Trip, TripResource, TripsR
   getByLoadRequestId(loadRequestId: string): Observable<Trip[]> {
     return this.getAll({loadRequestId});
   }
+
+  confirmReceipt(tripId: string): Observable<TripResource> {
+    return this.http.post<TripResource>(`${this.endpointUrl}/${tripId}/delivery-confirmation`, null);
+  }
 }

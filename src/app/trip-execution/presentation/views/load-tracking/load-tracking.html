@@ -23,11 +23,14 @@
             <strong>{{ 'load-tracking.delivered-title' | translate }}</strong>
             {{ 'load-tracking.delivered-message' | translate: {date: (item.trip.deliveredAt | localizedDate: 'd MMM y, HH:mm')} }}
           </span>
-          <button mat-flat-button type="button" disabled>
+          <button mat-flat-button type="button" [disabled]="confirming()" (click)="confirmReceipt()">
             <mat-icon>task_alt</mat-icon>
             {{ 'load-tracking.confirm-receipt' | translate }}
           </button>
         </div>
+        @if (confirmationFailed()) {
+          <p role="alert">{{ 'load-tracking.confirm-error' | translate }}</p>
+        }
       } @else if (item.trip.status === 'DELAYED') {
         <p class="load-tracking__banner load-tracking__banner--warning" role="status">
           <mat-icon aria-hidden="true">schedule</mat-icon>
