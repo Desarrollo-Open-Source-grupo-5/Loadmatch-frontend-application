@@ -217,7 +217,7 @@ export class FreightPublishingStore {
     this.assignedCarrierSignal.set(null);
     this.assignedCarrierLoadingSignal.set(true);
     this.errorSignal.set(null);
-    this.freightPublishingApi.getAssignedCarrier(loadRequestId).pipe(retry(2)).subscribe({
+    this.freightPublishingApi.getAssignedCarrier(loadRequestId, loadRequest.shipperId).pipe(retry(2)).subscribe({
       next: assignedCarrier => {
         // Ignore late responses that belong to a previously consulted request.
         if (this.assignedCarrierRequestId === loadRequestId) {

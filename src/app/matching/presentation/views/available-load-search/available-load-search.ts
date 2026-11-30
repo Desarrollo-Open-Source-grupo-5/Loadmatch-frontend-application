@@ -1,5 +1,6 @@
 import {Component, computed, inject, signal} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {RouterLink} from '@angular/router';
 import {BreakpointObserver} from '@angular/cdk/layout';
 import {map} from 'rxjs';
 import {MatButton} from '@angular/material/button';
@@ -44,7 +45,8 @@ import {AvailableLoadCard} from '../../components/available-load-card/available-
     TranslatePipe,
     LocalizedNumberPipe,
     ProfileRequired,
-    AvailableLoadCard
+    AvailableLoadCard,
+    RouterLink
   ],
   selector: 'app-available-load-search',
   styleUrl: './available-load-search.css',
@@ -145,6 +147,10 @@ export class AvailableLoadSearch {
    */
   constructor() {
     this.store.refreshAvailableLoads();
+    const carrierId = this.activeProfileStore.carrierId();
+    if (carrierId && !this.store.activeVehicle()) {
+      this.store.loadCarrierVehicles(carrierId);
+    }
   }
 
   /**

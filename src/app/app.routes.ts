@@ -49,6 +49,7 @@ export const routes: Routes = [
     { path: '', loadChildren: shipperRatingRoutes },
   ] },
   { path: 'carrier',  canActivate: [authGuard, roleGuard('CARRIER')], children: [
+    { path: 'register-vehicle', loadComponent: carrierRegistration, data: {vehicleOnly: true}, title: `${baseTitle} - Register Vehicle` },
     { path: '', loadChildren: matchingRoutes },
     { path: '', loadChildren: tripExecutionCarrierRoutes },
     { path: '', loadChildren: documentsRoutes },

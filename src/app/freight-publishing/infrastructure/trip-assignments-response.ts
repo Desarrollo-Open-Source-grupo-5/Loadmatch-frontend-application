@@ -9,6 +9,7 @@ export interface TripAssignmentResource extends BaseResource {
   carrierId: string;
   vehicleId: string;
   assignedAt: string;
+  status: string;
 }
 
 /**

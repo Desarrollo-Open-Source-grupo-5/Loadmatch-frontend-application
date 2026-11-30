@@ -10,9 +10,10 @@ import {ActiveProfileStore} from '../../../../shared/application/active-profile.
 import {ProfileRequired} from '../../../../shared/presentation/components/profile-required/profile-required';
 import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date.pipe';
 import {TripExecutionStore} from '../../../application/trip-execution.store';
-import {TRIP_GROUPS} from '../../../domain/model/trip-status';
+import {TRIP_GROUPS, tripGroupOf, TripStatus} from '../../../domain/model/trip-status';
 import {isPlatformId} from '../../../domain/model/platform-id';
 import {canReportIncident} from '../../../domain/model/trip-incident';
+import {TripProgress} from '../../components/trip-progress/trip-progress';
 import {TripIncidents} from '../../components/trip-incidents/trip-incidents';
 import {TripStatusChip} from '../../components/trip-status-chip/trip-status-chip';
 
@@ -34,6 +35,7 @@ import {TripStatusChip} from '../../components/trip-status-chip/trip-status-chip
     TranslatePipe,
     LocalizedDatePipe,
     TripStatusChip,
+    TripProgress,
     TripIncidents,
     ProfileRequired
   ],
@@ -78,6 +80,11 @@ export class CarrierTrips {
         }
       });
     });
+  }
+
+  protected showUpdatedGroup(status: TripStatus): void {
+    const group = tripGroupOf(status);
+    if (group) this.selectedTab.set(this.groups.indexOf(group));
   }
 
   protected refreshTrips(): void {

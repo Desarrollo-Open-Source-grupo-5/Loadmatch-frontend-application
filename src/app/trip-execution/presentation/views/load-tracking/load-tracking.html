@@ -11,6 +11,9 @@
       <header class="load-tracking__header">
         <h1>{{ 'load-tracking.title' | translate: {code: item.loadRequest.code} }}</h1>
         <app-trip-status-chip [status]="item.trip.status"/>
+        <button mat-button type="button" (click)="refresh()" [disabled]="confirming()">
+          <mat-icon aria-hidden="true">refresh</mat-icon>{{ 'load-tracking.refresh' | translate }}
+        </button>
       </header>
       <p class="load-tracking__subtitle">
         {{ item.loadRequest.originDistrict }} → {{ item.loadRequest.destinationDistrict }}
@@ -23,6 +26,11 @@
             <strong>{{ 'load-tracking.delivered-title' | translate }}</strong>
             {{ 'load-tracking.delivered-message' | translate: {date: (item.trip.deliveredAt | localizedDate: 'd MMM y, HH:mm')} }}
           </span>
+          @if (item.trip.deliveryEvidenceUrl; as evidenceUrl) {
+            <a mat-button [href]="evidenceUrl" target="_blank" rel="noopener noreferrer">
+              {{ 'load-tracking.view-delivery-evidence' | translate }}
+            </a>
+          }
           <button mat-flat-button type="button" [disabled]="confirming()" (click)="confirmReceipt()">
             <mat-icon>task_alt</mat-icon>
             {{ 'load-tracking.confirm-receipt' | translate }}
