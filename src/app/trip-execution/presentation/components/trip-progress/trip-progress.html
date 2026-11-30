@@ -1,0 +1,27 @@
+@if (options().length) {
+  <form (submit)="save($event)">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ 'carrier-trips.next-status' | translate }}</mat-label>
+      <mat-select [value]="selected()" (selectionChange)="selected.set($event.value)" [disabled]="saving()">
+        @for (status of options(); track status) {
+          <mat-option [value]="status">{{ 'trip-status-step.' + status | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    @if (selected() === 'DELIVERED') {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ 'carrier-trips.delivery-evidence' | translate }}</mat-label>
+        <input matInput #proof type="url" pattern="https?://.+" required [value]="evidence()"
+               (input)="evidence.set(proof.value)" [disabled]="saving()" placeholder="https://"/>
+      </mat-form-field>
+    }
+    <button mat-flat-button type="submit" [disabled]="saving() || (selected() === 'DELIVERED' && !evidence().trim())">
+      {{ 'carrier-trips.update-status' | translate }}
+    </button>
+    @if (failed()) {
+      <p role="alert">{{ 'carrier-trips.update-error' | translate }}</p>
+    }
+  </form>
+} @else if (trip().status === 'DELIVERED') {
+  <p>{{ 'carrier-trips.awaiting-receipt' | translate }}</p>
+}

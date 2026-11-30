@@ -41,9 +41,9 @@
   },
   "trip-status": {
     "ASSIGNED": "Asignado",
-    "EN_ROUTE_TO_PICKUP": "En camino",
-    "AT_PICKUP_POINT": "En camino",
-    "CARGO_PICKED_UP": "En camino",
+    "EN_ROUTE_TO_PICKUP": "En camino al punto de recojo",
+    "AT_PICKUP_POINT": "En el punto de recojo",
+    "CARGO_PICKED_UP": "Carga recogida",
     "IN_TRANSIT": "En tránsito",
     "DELAYED": "Con retraso",
     "DELIVERED": "Entregado",
@@ -322,6 +322,8 @@
     "not-found": "Esta solicitud no existe o no pertenece a tu empresa."
   },
   "load-tracking": {
+    "view-delivery-evidence": "Ver evidencia de entrega",
+    "refresh": "Actualizar seguimiento",
     "back-to-detail": "Volver al detalle de la carga",
     "back-to-list": "Volver a Mis Cargas",
     "title": "Seguimiento de {{code}}",
@@ -472,6 +474,11 @@
     }
   },
   "carrier-trips": {
+    "next-status": "Siguiente estado",
+    "delivery-evidence": "Enlace a la evidencia de entrega",
+    "update-status": "Actualizar estado",
+    "update-error": "No se pudo guardar el cambio. Revisa el estado actual y vuelve a intentarlo.",
+    "awaiting-receipt": "La empresa tiene pendiente confirmar la recepción.",
     "title": "Mis viajes",
     "subtitle": "Tus viajes aceptados, agrupados para organizar tu jornada.",
     "group": {

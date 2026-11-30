@@ -1,3 +1,4 @@
+import {formatDate} from '@angular/common';
 import {BaseAssembler} from '../../shared/infrastructure/base-assembler';
 import {Coordinates} from '../../shared/domain/model/coordinates';
 import {Dimensions} from '../../shared/domain/model/dimensions';
@@ -89,7 +90,8 @@ export class LoadRequestAssembler implements BaseAssembler<LoadRequest, LoadRequ
       offeredRateAmount: entity.offeredRate.amount,
       currency: entity.offeredRate.currency,
       status: entity.status,
-      pickupAt: entity.pickupAt.toISOString().slice(0, 19),
+      // The platform expects the local pickup time without an offset (LocalDateTime).
+      pickupAt: formatDate(entity.pickupAt, "yyyy-MM-dd'T'HH:mm:ss", 'en-US'),
       urgent: entity.urgent
     } as LoadRequestResource);
 

@@ -59,6 +59,11 @@ export class TripOverview {
     });
   }
 
+  withTrip(trip: Trip): TripOverview {
+    return new TripOverview({trip, loadRequest: this.loadRequest, shipperName: this.shipperName,
+      carrierName: this.carrierName, licensePlate: this.licensePlate, vehicleTypeName: this.vehicleTypeName});
+  }
+
   /**
    * Identifier of the trip.
    */

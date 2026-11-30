@@ -71,8 +71,21 @@
                           <dt>{{ 'carrier-trips.shipper' | translate }}</dt>
                           <dd>{{ item.shipperName }}</dd>
                         </div>
+                        <div>
+                          <dt>{{ 'load-request-form.origin-address' | translate }}</dt>
+                          <dd>{{ item.loadRequest.originAddress }}</dd>
+                        </div>
+                        <div>
+                          <dt>{{ 'load-request-form.destination-address' | translate }}</dt>
+                          <dd>{{ item.loadRequest.destinationAddress }}</dd>
+                        </div>
+                        <div>
+                          <dt>{{ 'load-tracking.cargo' | translate }}</dt>
+                          <dd>{{ item.loadRequest.cargoType }} · {{ item.loadRequest.weightKg }} {{ 'common.kg' | translate }}</dd>
+                        </div>
                       </dl>
                       @if (isPlatformId(item.id)) {
+                        <app-trip-progress [trip]="item.trip" (updated)="showUpdatedGroup($event)" (refreshNeeded)="refreshTrips()"/>
                         <app-trip-incidents [tripId]="item.id" [canReport]="canReportIncident(item.trip.status)"
                                             (incidentReported)="refreshTrips()"/>
                       }

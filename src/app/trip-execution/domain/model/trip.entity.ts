@@ -16,6 +16,7 @@ export class Trip implements BaseEntity {
   readonly #assignedAt: Date;
   readonly #pickupAt: Date | null;
   readonly #deliveredAt: Date | null;
+  readonly deliveryEvidenceUrl: string | null;
   readonly #confirmedAt: Date | null;
   readonly #completedAt: Date | null;
   readonly #history: readonly TripStatusChange[];
@@ -34,6 +35,7 @@ export class Trip implements BaseEntity {
     assignedAt: Date;
     pickupAt: Date | null;
     deliveredAt?: Date | null;
+    deliveryEvidenceUrl?: string | null;
     confirmedAt?: Date | null;
     completedAt?: Date | null;
     history?: readonly TripStatusChange[];
@@ -47,6 +49,8 @@ export class Trip implements BaseEntity {
     this.#assignedAt = trip.assignedAt;
     this.#pickupAt = trip.pickupAt;
     this.#deliveredAt = trip.deliveredAt ?? null;
+    const evidence = trip.deliveryEvidenceUrl?.trim();
+    this.deliveryEvidenceUrl = evidence && /^https?:\/\/\S+$/i.test(evidence) ? evidence : null;
     this.#confirmedAt = trip.confirmedAt ?? null;
     this.#completedAt = trip.completedAt ?? null;
     this.#history = [...(trip.history ?? [])];

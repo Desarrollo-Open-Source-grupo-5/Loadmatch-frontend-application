@@ -72,6 +72,11 @@ export class LoadTracking {
   protected readonly confirming = signal(false);
   protected readonly confirmationFailed = signal(false);
 
+  protected refresh(): void {
+    const shipperId = this.activeProfileStore.shipperId();
+    if (this.loadRequestId && shipperId) this.store.loadTrackingByLoadRequest(this.loadRequestId, shipperId);
+  }
+
   protected confirmReceipt(): void {
     const item = this.store.trackedTrip();
     const shipperId = this.activeProfileStore.shipperId();

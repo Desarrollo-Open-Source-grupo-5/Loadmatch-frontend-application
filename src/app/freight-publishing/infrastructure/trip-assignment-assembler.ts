@@ -18,6 +18,7 @@ export class TripAssignmentAssembler implements BaseAssembler<TripAssignment, Tr
       loadRequestId: resource.loadRequestId,
       carrierId: resource.carrierId,
       vehicleId: resource.vehicleId,
+      status: resource.status,
       assignedAt: new Date(resource.assignedAt)
     });
 
@@ -32,6 +33,7 @@ export class TripAssignmentAssembler implements BaseAssembler<TripAssignment, Tr
       loadRequestId: entity.loadRequestId,
       carrierId: entity.carrierId,
       vehicleId: entity.vehicleId,
+      status: entity.status,
       assignedAt: entity.assignedAt.toISOString()
     } as TripAssignmentResource);
 

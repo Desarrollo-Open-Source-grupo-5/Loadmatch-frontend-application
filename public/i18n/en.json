@@ -41,9 +41,9 @@
   },
   "trip-status": {
     "ASSIGNED": "Assigned",
-    "EN_ROUTE_TO_PICKUP": "On the way",
-    "AT_PICKUP_POINT": "On the way",
-    "CARGO_PICKED_UP": "On the way",
+    "EN_ROUTE_TO_PICKUP": "On the way to the pickup point",
+    "AT_PICKUP_POINT": "At pickup point",
+    "CARGO_PICKED_UP": "Cargo picked up",
     "IN_TRANSIT": "In transit",
     "DELAYED": "Delayed",
     "DELIVERED": "Delivered",
@@ -322,6 +322,8 @@
     "not-found": "This load request does not exist or does not belong to your company."
   },
   "load-tracking": {
+    "view-delivery-evidence": "View delivery evidence",
+    "refresh": "Refresh tracking",
     "back-to-detail": "Back to load details",
     "back-to-list": "Back to My Loads",
     "title": "Tracking {{code}}",
@@ -472,6 +474,11 @@
     }
   },
   "carrier-trips": {
+    "next-status": "Next status",
+    "delivery-evidence": "Delivery evidence link",
+    "update-status": "Update status",
+    "update-error": "Could not save the change. Check the current status and try again.",
+    "awaiting-receipt": "Waiting for the shipper to confirm receipt.",
     "title": "My trips",
     "subtitle": "Your accepted trips, grouped to organize your work day.",
     "group": {

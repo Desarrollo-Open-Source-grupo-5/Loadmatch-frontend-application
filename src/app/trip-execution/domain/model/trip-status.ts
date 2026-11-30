@@ -19,6 +19,20 @@ export const TRIP_STATUSES = [
  */
 export type TripStatus = (typeof TRIP_STATUSES)[number];
 
+/** Progress the carrier can report through the status-updates endpoint. */
+export const CARRIER_PROGRESS: Record<TripStatus, readonly TripStatus[]> = {
+  ASSIGNED: ['EN_ROUTE_TO_PICKUP'],
+  EN_ROUTE_TO_PICKUP: ['AT_PICKUP_POINT', 'DELAYED'],
+  AT_PICKUP_POINT: ['CARGO_PICKED_UP'],
+  CARGO_PICKED_UP: ['IN_TRANSIT'],
+  IN_TRANSIT: ['DELIVERED', 'DELAYED'],
+  DELAYED: ['EN_ROUTE_TO_PICKUP', 'IN_TRANSIT', 'DELIVERED'],
+  DELIVERED: [],
+  DISPUTED: [],
+  COMPLETED: [],
+  CANCELLED: [],
+};
+
 /**
  * Statuses a trip goes through when nothing unexpected happens, in order.
  */

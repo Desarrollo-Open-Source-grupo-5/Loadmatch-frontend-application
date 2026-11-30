@@ -1,8 +1,9 @@
 import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
+import {map, Observable} from 'rxjs';
 import {BaseApiEndpoint} from '../../shared/infrastructure/base-api-endpoint';
 import {environment} from '../../../environments/environment';
 import {Trip} from '../domain/model/trip.entity';
+import {TripStatus} from '../domain/model/trip-status';
 import {TripResource, TripsResponse} from './trips-response';
 import {TripAssembler} from './trip-assembler';
 
@@ -36,6 +37,12 @@ export class TripsApiEndpoint extends BaseApiEndpoint<Trip, TripResource, TripsR
    */
   getByLoadRequestId(loadRequestId: string): Observable<Trip[]> {
     return this.getAll({loadRequestId});
+  }
+
+  updateStatus(tripId: string, status: TripStatus, evidenceUrl?: string): Observable<Trip> {
+    return this.http.post<TripResource>(`${this.endpointUrl}/${tripId}/status-updates`, {status, evidenceUrl}).pipe(
+      map(resource => this.assembler.toEntityFromResource(resource))
+    );
   }
 
   confirmReceipt(tripId: string): Observable<TripResource> {

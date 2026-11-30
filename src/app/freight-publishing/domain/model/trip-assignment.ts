@@ -9,17 +9,19 @@ export class TripAssignment implements BaseEntity {
   #carrierId: string;
   #vehicleId: string;
   #assignedAt: Date;
+  readonly status: string;
 
   /**
    * Creates a trip assignment.
    * @param assignment - Trip identifier, load request, carrier and vehicle references and assignment date.
    */
-  constructor(assignment: { id: string; loadRequestId: string; carrierId: string; vehicleId: string; assignedAt: Date }) {
+  constructor(assignment: { id: string; loadRequestId: string; carrierId: string; vehicleId: string; assignedAt: Date; status: string }) {
     this.#id = assignment.id;
     this.#loadRequestId = assignment.loadRequestId;
     this.#carrierId = assignment.carrierId;
     this.#vehicleId = assignment.vehicleId;
     this.#assignedAt = assignment.assignedAt;
+    this.status = assignment.status;
   }
 
   /**
