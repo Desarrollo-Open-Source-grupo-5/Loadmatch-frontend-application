@@ -107,6 +107,10 @@ export class TripExecutionApi extends BaseApi {
     );
   };
 
+  confirmReceipt(tripId: string) {
+    return this.platform.trips.confirmReceipt(tripId);
+  }
+
   private endpoints(baseUrl: string) {
     return {
       trips: new TripsApiEndpoint(this.http, baseUrl),

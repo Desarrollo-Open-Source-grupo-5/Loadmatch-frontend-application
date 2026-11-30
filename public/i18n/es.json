@@ -328,6 +328,7 @@
     "delivered-title": "El transportista reportó la entrega",
     "delivered-message": "Entregada el {{date}}. Confirma la recepción para cerrar el servicio.",
     "confirm-receipt": "Confirmar recepción",
+    "confirm-error": "No se pudo confirmar la recepción. Inténtalo de nuevo.",
     "delayed-message": "El transportista reportó un retraso el {{date}}.",
     "section-service": "Ruta y servicio",
     "origin": "Origen",
