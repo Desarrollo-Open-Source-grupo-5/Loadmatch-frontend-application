@@ -17,7 +17,7 @@ export class VehicleTypeOptionAssembler implements BaseAssembler<VehicleTypeOpti
       id: resource.id,
       name: resource.name,
       maxWeightKg: resource.maxWeightKg,
-      active: resource.active
+      active: resource.active ?? true
     });
 
   /**

@@ -7,7 +7,7 @@ export interface VehicleTypeOptionResource extends BaseResource {
   id: string;
   name: string;
   maxWeightKg: number;
-  active: boolean;
+  active?: boolean;
 }
 
 /**
