@@ -21,11 +21,11 @@ export class TripAssignmentsApiEndpoint extends BaseApiEndpoint<TripAssignment, 
   }
 
   /**
-   * Fetches the trips that originate from a load request (at most one while it is not cancelled).
-   * @param loadRequestId - Load request identifier.
+   * Fetches the trips for loads published by the shipper.
+   * @param shipperId - Shipper identifier.
    * @returns Stream with the matching trip assignments.
    */
-  getByLoadRequestId(loadRequestId: string): Observable<TripAssignment[]> {
-    return this.getAll({loadRequestId});
+  getByShipperId(shipperId: string): Observable<TripAssignment[]> {
+    return this.getAll({shipperId});
   }
 }

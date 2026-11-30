@@ -23,6 +23,7 @@ export interface TripResource extends BaseResource {
   assignedAt: string;
   pickupAt?: string;
   deliveredAt: string | null;
+  deliveryEvidenceUrl?: string | null;
   confirmedAt: string | null;
   completedAt: string | null;
   history: TripStatusChangeResource[];

@@ -16,8 +16,11 @@
               {{ 'available-loads.vehicle-summary' | translate: {type: store.vehicleTypeName(vehicle.vehicleTypeId), plate: vehicle.licensePlate, payload: (vehicle.payloadKg | localizedNumber: '1.0-0')} }}
             </span>
           </div>
-        } @else {
-          <span>{{ 'available-loads.no-vehicle' | translate }}</span>
+        } @else if (store.carrierVehiclesLoaded()) {
+          <div>
+            <span>{{ 'available-loads.no-vehicle' | translate }}</span>
+            <a mat-button routerLink="/carrier/register-vehicle">{{ 'carrier-register.vehicle-title' | translate }}</a>
+          </div>
         }
       </div>
     </header>

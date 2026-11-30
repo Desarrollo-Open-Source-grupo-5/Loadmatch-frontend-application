@@ -5,6 +5,7 @@ import {environment} from '../../../environments/environment';
 import {isPlatformId} from '../domain/model/platform-id';
 import {BaseApi} from '../../shared/infrastructure/base-api';
 import {TripLoadRequest} from '../domain/model/trip-load-request';
+import {TripStatus} from '../domain/model/trip-status';
 import {TripOverview} from '../domain/model/trip-overview';
 import {TripCarriersApiEndpoint} from './trip-carriers-api-endpoint';
 import {TripLoadRequestsApiEndpoint} from './trip-load-requests-api-endpoint';
@@ -106,6 +107,10 @@ export class TripExecutionApi extends BaseApi {
       })
     );
   };
+
+  updateStatus(tripId: string, status: TripStatus, evidenceUrl?: string) {
+    return this.platform.trips.updateStatus(tripId, status, evidenceUrl);
+  }
 
   confirmReceipt(tripId: string) {
     return this.platform.trips.confirmReceipt(tripId);

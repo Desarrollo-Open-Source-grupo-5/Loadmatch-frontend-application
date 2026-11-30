@@ -1,9 +1,9 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
-import {map, Observable, of, switchMap} from 'rxjs';
+import {map, Observable, of, Subscription, switchMap, tap} from 'rxjs';
 import {Money} from '../../shared/domain/model/money';
 import {TripLoadRequest} from '../domain/model/trip-load-request';
 import {TripOverview} from '../domain/model/trip-overview';
-import {TRIP_GROUPS, TripGroup} from '../domain/model/trip-status';
+import {TRIP_GROUPS, TripGroup, TripStatus} from '../domain/model/trip-status';
 import {TripExecutionApi} from '../infrastructure/trip-execution-api';
 
 /**
@@ -103,6 +103,7 @@ export class TripExecutionStore {
    * Carrier whose trips were last requested, used to ignore late responses.
    */
   private carrierId: string | null = null;
+  private carrierRead?: Subscription;
 
   /**
    * Load request whose tracking was last requested, used to ignore late responses.
@@ -120,7 +121,8 @@ export class TripExecutionStore {
     this.carrierId = carrierId;
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
-    this.tripExecutionApi.getCarrierTrips(carrierId).subscribe({
+    this.carrierRead?.unsubscribe();
+    this.carrierRead = this.tripExecutionApi.getCarrierTrips(carrierId).subscribe({
       next: trips => {
         // Ignore late responses that belong to a previously requested carrier.
         if (this.carrierId === carrierId) {
@@ -136,6 +138,16 @@ export class TripExecutionStore {
       }
     });
   };
+
+  updateStatus(tripId: string, status: TripStatus, evidenceUrl?: string) {
+    return this.tripExecutionApi.updateStatus(tripId, status, evidenceUrl).pipe(tap(trip => {
+      if (this.carrierId === trip.carrierId) {
+        this.carrierRead?.unsubscribe();
+        this.tripsSignal.update(items => items.map(item => item.id === trip.id ? item.withTrip(trip) : item));
+        this.loadingSignal.set(false);
+      }
+    }));
+  }
 
   /**
    * Loads the trip of a load request so its shipper can track it.

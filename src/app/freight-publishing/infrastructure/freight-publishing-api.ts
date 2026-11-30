@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {catchError, forkJoin, map, Observable, of, switchMap} from 'rxjs';
+import {forkJoin, map, Observable, of, switchMap} from 'rxjs';
 import {BaseApi} from '../../shared/infrastructure/base-api';
 import {AssignedCarrier} from '../domain/model/assigned-carrier';
 import {LoadRequest} from '../domain/model/load-request.entity';
@@ -58,13 +58,13 @@ export class FreightPublishingApi extends BaseApi {
   /**
    * Retrieves the carrier and vehicle that accepted a load request.
    * @param loadRequestId - Load request identifier.
+   * @param shipperId - Owner of the load request.
    * @returns Stream with the assigned carrier, or null when no trip exists for the request.
    */
-  getAssignedCarrier = (loadRequestId: string): Observable<AssignedCarrier | null> =>
-    this.tripAssignmentsEndpoint.getByLoadRequestId(loadRequestId).pipe(
-      catchError(() => of([])),
+  getAssignedCarrier = (loadRequestId: string, shipperId: string): Observable<AssignedCarrier | null> =>
+    this.tripAssignmentsEndpoint.getByShipperId(shipperId).pipe(
       switchMap(trips => {
-        const trip = trips.find(candidate => candidate.loadRequestId === loadRequestId);
+        const trip = trips.find(candidate => candidate.loadRequestId === loadRequestId && candidate.status !== 'CANCELLED');
         if (!trip) {
           return of(null);
         }
