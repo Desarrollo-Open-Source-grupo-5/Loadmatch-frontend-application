@@ -39,6 +39,8 @@
         @if (confirmationFailed()) {
           <p role="alert">{{ 'load-tracking.confirm-error' | translate }}</p>
         }
+      } @else if (item.trip.status === 'COMPLETED') {
+        <a mat-flat-button [routerLink]="['/shipper/payments', item.trip.id]">{{ 'payment.view-payment' | translate }}</a>
       } @else if (item.trip.status === 'DELAYED') {
         <p class="load-tracking__banner load-tracking__banner--warning" role="status">
           <mat-icon aria-hidden="true">schedule</mat-icon>

@@ -108,6 +108,13 @@ export class TripExecutionApi extends BaseApi {
     );
   };
 
+  getTripRate(tripId: string): Observable<number> {
+    return this.platform.trips.getById(tripId).pipe(
+      switchMap(trip => this.getLoadRequest(trip.loadRequestId)),
+      map(load => load.offeredRate.amount)
+    );
+  }
+
   updateStatus(tripId: string, status: TripStatus, evidenceUrl?: string) {
     return this.platform.trips.updateStatus(tripId, status, evidenceUrl);
   }

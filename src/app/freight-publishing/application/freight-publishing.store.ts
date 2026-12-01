@@ -153,7 +153,7 @@ export class FreightPublishingStore {
   updateLoadRequest = (loadRequest: LoadRequest, onSuccess?: (updated: LoadRequest) => void): void => {
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
-    this.freightPublishingApi.updateLoadRequest(loadRequest).pipe(retry(2)).subscribe({
+    this.freightPublishingApi.updateLoadRequest(loadRequest).subscribe({
       next: updated => {
         this.replaceLoadRequest(updated);
         this.loadingSignal.set(false);
@@ -187,7 +187,7 @@ export class FreightPublishingStore {
     }
     this.loadingSignal.set(true);
     this.errorSignal.set(null);
-    this.freightPublishingApi.updateLoadRequest(cancelled).pipe(retry(2)).subscribe({
+    this.freightPublishingApi.updateLoadRequest(cancelled).subscribe({
       next: updated => {
         this.replaceLoadRequest(updated);
         this.loadingSignal.set(false);
