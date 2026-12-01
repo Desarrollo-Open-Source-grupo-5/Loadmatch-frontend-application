@@ -619,6 +619,7 @@
     }
   },
   "payment": {
+    "view-payment": "Ver pago del viaje",
     "title": "Pagar viaje completado",
     "subtitle": "Ingresa los datos de la orden aprobada para liquidar este viaje.",
     "amount-label": "Monto total (PEN)",

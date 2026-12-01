@@ -10,6 +10,7 @@ import {MatProgressBar} from '@angular/material/progress-bar';
 import {MatSelect, MatOption} from '@angular/material/select';
 import {TranslatePipe} from '@ngx-translate/core';
 import {PaymentMethod} from '../../../domain/model/payment.entity';
+import {TripExecutionApi} from '../../../../trip-execution/infrastructure/trip-execution-api';
 import {PaymentApi} from '../../../infrastructure/payment-api';
 
 /**
@@ -37,6 +38,7 @@ export class PaymentScreen implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly paymentApi = inject(PaymentApi);
+  private readonly trips = inject(TripExecutionApi);
 
   protected readonly tripId = signal('');
   protected readonly submitting = signal(false);
@@ -44,7 +46,7 @@ export class PaymentScreen implements OnInit {
   protected readonly errorKey = signal<string | null>(null);
 
   protected readonly form = new FormGroup({
-    totalAmount: new FormControl<number>(100, {nonNullable: true, validators: [Validators.required, Validators.min(1)]}),
+    totalAmount: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
     method: new FormControl<PaymentMethod>('PAYPAL', {nonNullable: true, validators: [Validators.required]}),
     paymentToken: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
   });
@@ -54,6 +56,10 @@ export class PaymentScreen implements OnInit {
     this.tripId.set(id);
     if (!id) return;
 
+    this.trips.getTripRate(id).subscribe({
+      next: amount => this.form.controls.totalAmount.setValue(amount),
+      error: () => this.errorKey.set('payment.error.unavailable')
+    });
     this.paymentApi.getPaymentsByTripId(id).subscribe({
       next: payments => {
         if (payments.some(p => p.status === 'COMPLETED')) {
@@ -77,10 +83,10 @@ export class PaymentScreen implements OnInit {
       return;
     }
 
+    const raw = this.form.getRawValue();
+    if (raw.totalAmount === null) return;
     this.submitting.set(true);
     this.errorKey.set(null);
-
-    const raw = this.form.getRawValue();
     this.paymentApi.createPayment({
       tripId: this.tripId(),
       totalAmount: raw.totalAmount,

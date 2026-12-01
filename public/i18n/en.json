@@ -619,6 +619,7 @@
     }
   },
   "payment": {
+    "view-payment": "View trip payment",
     "title": "Pay completed trip",
     "subtitle": "Enter the approved payment order details to settle this trip.",
     "amount-label": "Total amount (PEN)",

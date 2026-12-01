@@ -88,7 +88,7 @@ export class RateTrip implements OnInit {
       next: () => {
         this.submitting.set(false);
         this.submitted.set(true);
-        const target = this.raterType() === 'SHIPPER' ? '/shipper/loads' : '/carrier/trips';
+        const target = this.raterType() === 'SHIPPER' ? '/shipper/load-requests' : '/carrier/trips';
         setTimeout(() => void this.router.navigate([target]), 1200);
       },
       error: (err: unknown) => {
